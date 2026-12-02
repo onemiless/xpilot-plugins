@@ -221,6 +221,27 @@
       ]
     },
     {
+      "id": "nav_model",
+      "name": "Navigation Model (experimental)",
+      "version": "0.3.3",
+      "api": 1,
+      "category": "perception_model",
+      "author": "juyun86",
+      "description": "Pinned eGPU navigation model with expiring atomic map/route input from TesNav.",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/nav_model-0.3.3.tar.gz",
+      "sha256": "1941af5d1eef32f905e38341c429f12a346fd9f28c35cd358c0582a66962f9ff",
+      "platform": {
+        "machine": "aarch64",
+        "python": "cpython-312"
+      },
+      "default": false,
+      "claims": [
+        "role:perception.model",
+        "process:nav_modeld",
+        "msg:nav_model.blinker.v1"
+      ]
+    },
+    {
       "id": "op_models",
       "name": "openpilot Model",
       "version": "1.0.1",

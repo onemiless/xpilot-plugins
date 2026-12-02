@@ -1,0 +1,44 @@
+{
+  "id": "nav_model",
+  "name": "Navigation Model (experimental)",
+  "version": "0.3.3",
+  "api": 1,
+  "use": "both",
+  "category": "perception_model",
+  "entry": "plugin:NavigationModel",
+  "author": "juyun86",
+  "description": "Pinned eGPU navigation model with expiring atomic map/route input from TesNav.",
+  "priority": 100,
+  "enable_param": "ExtNavigationModel",
+  "claims": [
+    "role:perception.model",
+    "process:nav_modeld",
+    "msg:nav_model.blinker.v1"
+  ],
+  "platform": {
+    "machine": "aarch64",
+    "python": "cpython-312"
+  },
+  "params": {
+    "ExtNavigationModel": {
+      "type": "BOOL",
+      "default": "0"
+    },
+    "ExtNavModelRetry": {
+      "type": "BOOL",
+      "default": "0"
+    }
+  },
+  "requires": {
+    "plugins": [
+      "tesnav"
+    ],
+    "msg": [
+      "navigation.model.v1"
+    ],
+    "hooks": [
+      "processes",
+      "role_processes"
+    ]
+  }
+}

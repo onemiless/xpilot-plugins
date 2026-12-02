@@ -1,5 +1,5 @@
 """Auto speed plugin: follows the car's own speed limit (DAS_fusedSpeedLimit, upstream carStateSP.speedLimit)
-plus an offset by sending single right scroll-wheel ticks (0x3C2) cloned from the car's idle frame.
+plus an offset by sending bounded +5/-5 or +1/-1 right scroll-wheel steps (0x3C2) cloned from the car's idle frame.
 Panda permissions: plugin.json runtime rules. Params: TeslaAutoSpeedLimit(Offset)."""
 from types import SimpleNamespace
 

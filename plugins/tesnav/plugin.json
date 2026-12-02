@@ -1,0 +1,61 @@
+{
+  "id": "tesnav",
+  "name": "TesNav Navigation",
+  "version": "0.6.0",
+  "api": 1,
+  "use": "both",
+  "category": "navigation",
+  "entry": "plugin:TesNav",
+  "author": "juyun86",
+  "description": "Phone destination and guidance over LAN UDP with asynchronous MineData route and map inputs.",
+  "priority": 100,
+  "enable_param": "ExtTesNavEnabled",
+  "claims": [
+    "source:navigation",
+    "process:tesnavd",
+    "long.target",
+    "msg:navigation.model.v1",
+    "msg:navigation.vehicle.v1"
+  ],
+  "requires": {
+    "hooks": [
+      "processes",
+      "long_target",
+      "observe_can",
+      "publish_state"
+    ],
+    "host_api": [
+      "data_dir",
+      "parked"
+    ],
+    "msg": [
+      "navigation.model.v1",
+      "navigation.vehicle.v1"
+    ]
+  },
+  "settings": [
+    {
+      "key": "ExtMineDataKey",
+      "label": "MineData route key",
+      "type": "secret"
+    },
+    {
+      "key": "ExtTesNavSlowdown",
+      "label": "Navigation turn slowdown (experimental)"
+    }
+  ],
+  "params": {
+    "ExtMineDataKey": {
+      "type": "STRING",
+      "default": ""
+    },
+    "ExtTesNavEnabled": {
+      "type": "BOOL",
+      "default": "0"
+    },
+    "ExtTesNavSlowdown": {
+      "type": "BOOL",
+      "default": "0"
+    }
+  }
+}

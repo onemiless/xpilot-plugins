@@ -350,6 +350,26 @@
       ]
     },
     {
+      "id": "tesnav",
+      "name": "TesNav Navigation",
+      "version": "0.6.0",
+      "api": 1,
+      "category": "navigation",
+      "author": "juyun86",
+      "description": "Phone destination and guidance over LAN UDP with asynchronous MineData route and map inputs.",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/tesnav-0.6.0.tar.gz",
+      "sha256": "cd410e7620efa05d16f959a1ff7e8a566b88ce22eb2a16b77f7d23f5b9352300",
+      "platform": null,
+      "default": false,
+      "claims": [
+        "source:navigation",
+        "process:tesnavd",
+        "long.target",
+        "msg:navigation.model.v1",
+        "msg:navigation.vehicle.v1"
+      ]
+    },
+    {
       "id": "traffic_light",
       "name": "Traffic Light Control (Experimental)",
       "version": "1.1.0",

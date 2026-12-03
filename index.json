@@ -34,6 +34,24 @@
       ]
     },
     {
+      "id": "ars408",
+      "name": "ARS408 Radar Receiver",
+      "version": "0.3.0",
+      "api": 1,
+      "category": "data_source",
+      "author": "juyun86",
+      "description": "Independent ARS408 targets, tracking and diagnostics with calibrated vehicle motion input at 20 Hz.",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/ars408-0.3.0.tar.gz",
+      "sha256": "45807999c95f3469dbbbf99e7dff4f120235c8ea181c4df5778e64d017b7ad19",
+      "platform": null,
+      "default": false,
+      "claims": [
+        "source:radar",
+        "can.tx:0x300:1",
+        "can.tx:0x301:1"
+      ]
+    },
+    {
       "id": "auto_speed",
       "name": "Auto Speed Limit",
       "version": "1.1.0",

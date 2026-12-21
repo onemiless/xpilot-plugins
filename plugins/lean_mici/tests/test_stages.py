@@ -1,6 +1,6 @@
 """P2 uplink stages. Failure cases: (1) stages do not add up to EOF->send; (3) stamps left from a skipped frame
 or a previous connection (the native call zeroes them unless it returns a frame) produce a row."""
-from plugins.lean_mici.worker import STAGES, stages, link_stats
+from lean_mici.worker import STAGES, stages, link_stats
 
 
 def test_stages_add_up_to_eof_to_send():

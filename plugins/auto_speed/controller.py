@@ -1,4 +1,4 @@
-"""Auto speed: steps the cruise set speed toward the speed limit with single scroll-wheel ticks (0x3C2)."""
+"""Auto speed: steps the cruise set speed toward the speed limit with +5/-5 or +1/-1 wheel frames (0x3C2)."""
 from opendbc.car.can_definitions import CanData
 
 
@@ -17,8 +17,8 @@ MPH_TO_MS = 0.44704
 def create_speed_wheel_frame(template: bytes, tick: int) -> bytes:
   if len(template) != 8 or (template[0] & 0x03) != 1 or (template[3] & 0x3F) != 0:
     raise ValueError("Tesla speed-wheel template must be an idle 0x3C2 mux-1 frame")
-  if tick not in (-1, 1):
-    raise ValueError("Tesla speed-wheel tick must be -1 or +1")
+  if tick not in (-5, -1, 1, 5):
+    raise ValueError("Tesla speed-wheel tick must be -5, -1, +1 or +5")
 
   data = bytearray(template)
   data[3] = (data[3] & 0xC0) | (tick & 0x3F)
@@ -172,8 +172,14 @@ class AutoSpeedController:
 
     if self.pending_direction:
       feedback_delta = current_display - self.pending_speed_display
-      feedback_received = feedback_delta != 0
+      feedback_received = feedback_delta * self.pending_direction > 0
+      unexpected_feedback = feedback_delta != 0 and not feedback_received
       feedback_timed_out = now_nanos - self.pending_since_nanos >= FEEDBACK_TIMEOUT_NS
+      if unexpected_feedback:
+        self._reset_pending()
+        self.manual_override_active = True
+        self.remaining_steps = 0
+        return []
       if not feedback_received and not feedback_timed_out:
         return []
       self._reset_pending()
@@ -206,9 +212,10 @@ class AutoSpeedController:
       return []
 
     direction = 1 if self.remaining_steps > 0 else -1
-    data = create_speed_wheel_frame(template, direction)
+    step = direction * (5 if abs(self.remaining_steps) >= 5 else 1)
+    data = create_speed_wheel_frame(template, step)
     self.last_tx_nanos = now_nanos
     self.pending_since_nanos = now_nanos
-    self.pending_direction = direction
+    self.pending_direction = step
     self.pending_speed_display = current_display
     return [CanData(SWITCH_STATUS_ADDRESS, data, VEHICLE_BUS)]

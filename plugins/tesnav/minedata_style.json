@@ -1,0 +1,2575 @@
+[
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": {
+        "stops": [
+          [
+            10,
+            1
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "type": "interval"
+      },
+      "line-border-width": 1,
+      "line-dasharray": [
+        3,
+        3
+      ],
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF"
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "轮渡",
+      "zindex": 15,
+      "mergeId": "989848834998333472",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797517",
+      "name": "轮渡",
+      "minZoom": 9,
+      "describe": "轮渡",
+      "source": "ferryRoad",
+      "parentId": "913814296875728905"
+    },
+    "source": "MERGE_2",
+    "source-layer": "ferryRoad",
+    "id": "1559861135604797517",
+    "type": "line",
+    "minzoom": 9
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "步行路隧道",
+      "zindex": 16,
+      "mergeId": "989848834998333468",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797626",
+      "name": "步行隧道",
+      "minZoom": 14,
+      "describe": "步行隧道",
+      "source": "tunnel_pedestrianRoad",
+      "parentId": "913814296875728906"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_pedestrianRoad",
+    "id": "1559861135604797626",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "步行路在建",
+      "zindex": 17,
+      "mergeId": "989848834998333466",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797621",
+      "name": "步行路在建",
+      "minZoom": 14,
+      "describe": "步行路在建",
+      "source": "const_pedestrianRoad",
+      "parentId": "913814296879923206"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_pedestrianRoad",
+    "id": "1559861135604797621",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "步行路",
+      "zindex": 18,
+      "mergeId": "989848834998333471",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797557",
+      "name": "步行路",
+      "minZoom": 14,
+      "describe": "步行路",
+      "source": "pedestrianRoad",
+      "parentId": "913814296879923207"
+    },
+    "source": "MERGE_2",
+    "source-layer": "pedestrianRoad",
+    "id": "1559861135604797557",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "其他道路隧道",
+      "zindex": 19,
+      "mergeId": "989848834998333480",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797468",
+      "name": "其他隧道",
+      "minZoom": 14,
+      "describe": "其他隧道",
+      "source": "tunnel_otherRoad",
+      "parentId": "913814296879923200"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_otherRoad",
+    "id": "1559861135604797468",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "其他道路在建",
+      "zindex": 20,
+      "mergeId": "989848834998333484",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797454",
+      "name": "其他在建",
+      "minZoom": 14,
+      "describe": "其他在建",
+      "source": "const_otherRoad",
+      "parentId": "913814296879923208"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_otherRoad",
+    "id": "1559861135604797454",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "其他道路",
+      "zindex": 21,
+      "mergeId": "989848834998333483",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797478",
+      "name": "其他道路",
+      "minZoom": 9,
+      "describe": "其他道路",
+      "source": "otherRoad",
+      "parentId": "913814296879923209"
+    },
+    "source": "MERGE_2",
+    "source-layer": "otherRoad",
+    "id": "1559861135604797478",
+    "type": "line",
+    "minzoom": 12
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 13.592711168562598,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "乡镇村道隧道",
+      "zindex": 22,
+      "mergeId": "989848834998333479",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797569",
+      "name": "乡镇村道隧道",
+      "minZoom": 14,
+      "describe": "乡镇村道隧道",
+      "source": "tunnel_countryHighway",
+      "parentId": "913814296879923201"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_countryHighway",
+    "id": "1559861135604797569",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 13.592711168562598,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "乡镇村道在建",
+      "zindex": 23,
+      "mergeId": "989848834998333478",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797573",
+      "name": "乡镇村道在建",
+      "minZoom": 14,
+      "describe": "乡镇村道在建",
+      "source": "const_countryHighway",
+      "parentId": "913814296879923210"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_countryHighway",
+    "id": "1559861135604797573",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 13.592711168562598,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "乡镇村道",
+      "zindex": 24,
+      "mergeId": "989848834998333450",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797446",
+      "name": "乡镇村道",
+      "minZoom": 9,
+      "describe": "乡镇村道",
+      "source": "countryHighway",
+      "parentId": "913814296884117504"
+    },
+    "source": "MERGE_2",
+    "source-layer": "countryHighway",
+    "id": "1559861135604797446",
+    "type": "line",
+    "minzoom": 9
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "县道隧道",
+      "zindex": 25,
+      "mergeId": "989848834998333451",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797616",
+      "name": "县道隧道",
+      "minZoom": 14,
+      "describe": "县道隧道",
+      "source": "tunnel_prefecturalHighway",
+      "parentId": "913814296879923202"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_prefecturalHighway",
+    "id": "1559861135604797616",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "县道在建",
+      "zindex": 26,
+      "mergeId": "989848834998333442",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797466",
+      "name": "县道在建",
+      "minZoom": 14,
+      "describe": "县道在建",
+      "source": "const_prefecturalHighway",
+      "parentId": "913814296884117505"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_prefecturalHighway",
+    "id": "1559861135604797466",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 20.549326901642054,
+      "line-gap-width": 0,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ]
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "县道",
+      "zindex": 27,
+      "mergeId": "989848834998333440",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797476",
+      "name": "县道",
+      "minZoom": 7,
+      "describe": "县道",
+      "source": "prefecturalHighway",
+      "parentId": "913814296884117506"
+    },
+    "source": "MERGE_2",
+    "source-layer": "prefecturalHighway",
+    "id": "1559861135604797476",
+    "type": "line",
+    "minzoom": 9
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "省道",
+      "zindex": 28,
+      "mergeId": "989848834998333464",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797549",
+      "name": "省道",
+      "minZoom": 7,
+      "describe": "省道",
+      "source": "provincialHighway",
+      "parentId": "913814296884117508"
+    },
+    "source": "MERGE_2",
+    "source-layer": "provincialHighway",
+    "id": "1559861135604797549",
+    "type": "line",
+    "minzoom": 7
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "省道在建",
+      "zindex": 29,
+      "mergeId": "989848834998333465",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797450",
+      "name": "省道在建",
+      "minZoom": 14,
+      "describe": "省道在建",
+      "source": "const_provincialHighway",
+      "parentId": "913814296884117507"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_provincialHighway",
+    "id": "1559861135604797450",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "省道隧道",
+      "zindex": 30,
+      "mergeId": "989848834998333460",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797462",
+      "name": "省道隧道",
+      "minZoom": 14,
+      "describe": "省道隧道",
+      "source": "tunnel_provincialHighway",
+      "parentId": "913814296879923203"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_provincialHighway",
+    "id": "1559861135604797462",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "国道隧道",
+      "zindex": 31,
+      "mergeId": "989848834998333460",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797469",
+      "name": "国道隧道",
+      "minZoom": 14,
+      "describe": "国道隧道",
+      "source": "tunnel_nationalHighway",
+      "parentId": "913814296879923203"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_nationalHighway",
+    "id": "1559861135604797469",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "国道在建",
+      "zindex": 32,
+      "mergeId": "989848834998333465",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797534",
+      "name": "国道在建",
+      "minZoom": 14,
+      "describe": "国道在建",
+      "source": "const_nationalHighway",
+      "parentId": "913814296884117507"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_nationalHighway",
+    "id": "1559861135604797534",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "国道",
+      "zindex": 33,
+      "mergeId": "989848834998333464",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797526",
+      "name": "国道",
+      "minZoom": 7,
+      "describe": "国道",
+      "source": "nationalHighway",
+      "parentId": "913814296884117508"
+    },
+    "source": "MERGE_2",
+    "source-layer": "nationalHighway",
+    "id": "1559861135604797526",
+    "type": "line",
+    "minzoom": 7
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "城市高速隧道",
+      "zindex": 34,
+      "mergeId": "989848834998333459",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797471",
+      "name": "城市高速隧道",
+      "minZoom": 5,
+      "describe": "城市高速隧道",
+      "source": "tunnel_city_expressway",
+      "parentId": "913814296879923204"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_city_expressway",
+    "id": "1559861135604797471",
+    "type": "line",
+    "minzoom": 5
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "城市高速在建",
+      "zindex": 35,
+      "mergeId": "989848834998333457",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797482",
+      "name": "城市高速在建",
+      "minZoom": 5,
+      "describe": "城市高速在建",
+      "source": "const_city_expressway",
+      "parentId": "913814296884117509"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_city_expressway",
+    "id": "1559861135604797482",
+    "type": "line",
+    "minzoom": 5
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "城市高速",
+      "zindex": 36,
+      "mergeId": "989848834998333580",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797543",
+      "name": "城市高速",
+      "minZoom": 5,
+      "describe": "城市高速",
+      "source": "city_expressway",
+      "parentId": "913814296884117510"
+    },
+    "source": "MERGE_2",
+    "source-layer": "city_expressway",
+    "id": "1559861135604797543",
+    "type": "line",
+    "minzoom": 6
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "高速隧道",
+      "zindex": 44,
+      "mergeId": "989848834998333581",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797494",
+      "name": "高速隧道",
+      "minZoom": 14,
+      "describe": "高速隧道",
+      "source": "tunnel_expressway",
+      "parentId": "913814296879923205"
+    },
+    "source": "MERGE_2",
+    "source-layer": "tunnel_expressway",
+    "id": "1559861135604797494",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "高速在建",
+      "zindex": 45,
+      "mergeId": "989848834998333572",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797510",
+      "name": "高速在建",
+      "minZoom": 14,
+      "describe": "高速在建",
+      "source": "const_expressway",
+      "parentId": "913814296884117511"
+    },
+    "source": "MERGE_2",
+    "source-layer": "const_expressway",
+    "id": "1559861135604797510",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "高速道路",
+      "zindex": 46,
+      "mergeId": "989848834998333571",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797529",
+      "name": "高速",
+      "minZoom": 5,
+      "describe": "高速",
+      "source": "expressway",
+      "parentId": "913814296884117512"
+    },
+    "source": "MERGE_2",
+    "source-layer": "expressway",
+    "id": "1559861135604797529",
+    "type": "line",
+    "minzoom": 5
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 47,
+      "mergeId": "989848834998333577",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "高速立交",
+      "minZoom": 14,
+      "describe": "高速立交",
+      "source": "_zlevel_expressway",
+      "parentId": "913814296888311815"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_expressway",
+    "id": "1559861135533494403",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 48,
+      "mergeId": "989848834998333579",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "城市高速立交",
+      "minZoom": 15,
+      "describe": "城市高速立交",
+      "source": "_zlevel_city_expressway",
+      "parentId": "913814296888311814"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_city_expressway",
+    "id": "1559861135604797604",
+    "type": "line",
+    "minzoom": 15
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 49,
+      "mergeId": "989848834998333455",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "国省道立交",
+      "minZoom": 14,
+      "describe": "国省道立交",
+      "source": "_zlevel_natProHighway",
+      "parentId": "913814296888311813"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_natProHighway",
+    "id": "1559861135533494367",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 50,
+      "mergeId": "989848834998333444",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "县道立交",
+      "minZoom": 14,
+      "describe": "县道立交",
+      "source": "_zlevel_prefecturalHighway",
+      "parentId": "913814296888311812"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_prefecturalHighway",
+    "id": "1559861135533494441",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 52,
+      "mergeId": "989848834998333477",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "其他道路立交",
+      "minZoom": 14,
+      "describe": "其他道路立交",
+      "source": "_zlevel_otherRoad",
+      "parentId": "913814296888311810"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_otherRoad",
+    "id": "1559861135533494443",
+    "type": "line",
+    "minzoom": 16
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 53,
+      "mergeId": "989848834998333469",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "步行立交",
+      "minZoom": 14,
+      "describe": "步行立交",
+      "source": "_zlevel_pedestrianRoad",
+      "parentId": "913814296888311809"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_pedestrianRoad",
+    "id": "1559861135533494444",
+    "type": "line",
+    "minzoom": 17
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">=",
+        "_zlevel",
+        "1"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": {
+        "stops": [
+          [
+            19,
+            8
+          ]
+        ],
+        "type": "interval"
+      },
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#6899c9",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#6899c9"
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_1",
+      "zindex": 54,
+      "mergeId": "989848834998333475",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797604",
+      "name": "轮渡立交",
+      "minZoom": 14,
+      "describe": "轮渡立交",
+      "source": "_zlevel_ferryRoad",
+      "parentId": "913814296888311808"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_ferryRoad",
+    "id": "1559861135533494445",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": {
+        "stops": [
+          [
+            14,
+            1
+          ]
+        ],
+        "type": "exponential"
+      },
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 55,
+      "mergeId": "989848834998333577",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "高速立交",
+      "minZoom": 14,
+      "describe": "高速立交",
+      "source": "_zlevel_expressway",
+      "parentId": "913814296892506115"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_expressway",
+    "id": "1559861135533494446",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "none",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 56,
+      "mergeId": "989848834998333579",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "城市高速立交",
+      "minZoom": 15,
+      "describe": "城市高速立交",
+      "source": "_zlevel_city_expressway",
+      "parentId": "913814296892506114"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_city_expressway",
+    "id": "1559861135533494447",
+    "type": "line",
+    "minzoom": 15
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 57,
+      "mergeId": "989848834998333455",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "国省道立交",
+      "minZoom": 14,
+      "describe": "国省道立交",
+      "source": "_zlevel_natProHighway",
+      "parentId": "913814296892506113"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_natProHighway",
+    "id": "1559861135533494448",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 58,
+      "mergeId": "989848834998333444",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "县道立交",
+      "minZoom": 14,
+      "describe": "县道立交",
+      "source": "_zlevel_prefecturalHighway",
+      "parentId": "913814296892506112"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_prefecturalHighway",
+    "id": "1559861135533494449",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 13.592711168562598,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 59,
+      "mergeId": "989848834998333447",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "乡镇村立交",
+      "minZoom": 14,
+      "describe": "乡镇村立交",
+      "source": "_zlevel_countryHighway",
+      "parentId": "913814296888311818"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_countryHighway",
+    "id": "1559861135604797608",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 60,
+      "mergeId": "989848834998333477",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "其他道路立交",
+      "minZoom": 14,
+      "describe": "其他道路立交",
+      "source": "_zlevel_otherRoad",
+      "parentId": "913814296888311817"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_otherRoad",
+    "id": "1559861135533494368",
+    "type": "line",
+    "minzoom": 16
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "2"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_2",
+      "zindex": 61,
+      "mergeId": "989848834998333469",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797608",
+      "name": "步行立交",
+      "minZoom": 14,
+      "describe": "步行立交",
+      "source": "_zlevel_pedestrianRoad",
+      "parentId": "913814296888311816"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_pedestrianRoad",
+    "id": "1559861135533494450",
+    "type": "line",
+    "minzoom": 17
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 62,
+      "mergeId": "989848834998333577",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "高速立交",
+      "minZoom": 14,
+      "describe": "高速立交",
+      "source": "_zlevel_expressway",
+      "parentId": "913814296896700417"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_expressway",
+    "id": "1559861135533494369",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "none",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 63,
+      "mergeId": "989848834998333579",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "城市高速立交",
+      "minZoom": 15,
+      "describe": "城市高速立交",
+      "source": "_zlevel_city_expressway",
+      "parentId": "913814296896700416"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_city_expressway",
+    "id": "1559861135533494372",
+    "type": "line",
+    "minzoom": 15
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 64,
+      "mergeId": "989848834998333455",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "国省道立交",
+      "minZoom": 14,
+      "describe": "国省道立交",
+      "source": "_zlevel_natProHighway",
+      "parentId": "913814296892506120"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_natProHighway",
+    "id": "1559861135533494373",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 65,
+      "mergeId": "989848834998333444",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "县道立交",
+      "minZoom": 14,
+      "describe": "县道立交",
+      "source": "_zlevel_prefecturalHighway",
+      "parentId": "913814296892506119"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_prefecturalHighway",
+    "id": "1559861135533494374",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 13.592711168562598,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 66,
+      "mergeId": "989848834998333447",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "乡镇村立交",
+      "minZoom": 14,
+      "describe": "乡镇村立交",
+      "source": "_zlevel_countryHighway",
+      "parentId": "913814296892506118"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_countryHighway",
+    "id": "1559861135533494375",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 67,
+      "mergeId": "989848834998333477",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "其他道路立交",
+      "minZoom": 14,
+      "describe": "其他道路立交",
+      "source": "_zlevel_otherRoad",
+      "parentId": "913814296892506117"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_otherRoad",
+    "id": "1559861135604797618",
+    "type": "line",
+    "minzoom": 16
+  },
+  {
+    "filter": [
+      "all",
+      [
+        "==",
+        "_zlevel",
+        "3"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 20,
+    "paint": {
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-border-color": "#FFFFFF",
+      "line-color": "#FFFFFF",
+      "line-offset": 0,
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_3",
+      "zindex": 68,
+      "mergeId": "989848834998333469",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797618",
+      "name": "步行立交",
+      "minZoom": 14,
+      "describe": "步行立交",
+      "source": "_zlevel_pedestrianRoad",
+      "parentId": "913814296892506116"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_pedestrianRoad",
+    "id": "1559861135533494276",
+    "type": "line",
+    "minzoom": 17
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 69,
+      "mergeId": "989848834998333577",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "高速立交",
+      "minZoom": 14,
+      "describe": "高速立交",
+      "source": "_zlevel_expressway",
+      "parentId": "913814296900894721"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_expressway",
+    "id": "1559861135533494277",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "none",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 24.94623279067627,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 70,
+      "mergeId": "989848834998333579",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "城市高速立交",
+      "minZoom": 15,
+      "describe": "城市高速立交",
+      "source": "_zlevel_city_expressway",
+      "parentId": "913814296900894720"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_city_expressway",
+    "id": "1559861135533494370",
+    "type": "line",
+    "minzoom": 15
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 71,
+      "mergeId": "989848834998333455",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "国省道立交",
+      "minZoom": 14,
+      "describe": "国省道立交",
+      "source": "_zlevel_natProHighway",
+      "parentId": "913814296896700422"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_natProHighway",
+    "id": "1559861135533494278",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 20.549326901642054,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 72,
+      "mergeId": "989848834998333444",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "县道立交",
+      "minZoom": 14,
+      "describe": "县道立交",
+      "source": "_zlevel_prefecturalHighway",
+      "parentId": "913814296896700421"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_prefecturalHighway",
+    "id": "1559861135604797571",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 13.592711168562598,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 73,
+      "mergeId": "989848834998333447",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "乡镇村立交",
+      "minZoom": 14,
+      "describe": "乡镇村立交",
+      "source": "_zlevel_countryHighway",
+      "parentId": "913814296896700420"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_countryHighway",
+    "id": "1559861135533494365",
+    "type": "line",
+    "minzoom": 14
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 4.721725922377232,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 74,
+      "mergeId": "989848834998333477",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "其他道路立交",
+      "minZoom": 14,
+      "describe": "其他道路立交",
+      "source": "_zlevel_otherRoad",
+      "parentId": "913814296896700419"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_otherRoad",
+    "id": "1559861135533494348",
+    "type": "line",
+    "minzoom": 16
+  },
+  {
+    "filter": [
+      "all",
+      [
+        ">",
+        "_zlevel",
+        "4"
+      ]
+    ],
+    "layout": {
+      "visibility": "visible",
+      "border-visibility": "visible",
+      "line-miter-limit": 2,
+      "line-round-limit": 1.05,
+      "line-cap": "round-butt",
+      "line-join": "round"
+    },
+    "maxzoom": 21,
+    "paint": {
+      "line-translate-anchor": "map",
+      "line-width": 9.649089697664671,
+      "line-border-width": 0,
+      "line-offset": 0,
+      "line-opacity": 1,
+      "line-blur": 0,
+      "line-border-opacity": 1,
+      "line-border-color": "#FFFFFF",
+      "line-translate": [
+        0,
+        0
+      ],
+      "line-color": "#FFFFFF",
+      "line-gap-width": 0
+    },
+    "layerInfo": {
+      "layerType": "line",
+      "groupName": "立交_4+",
+      "zindex": 75,
+      "mergeId": "989848834998333469",
+      "maxZoom": 21,
+      "dataType": 1,
+      "groupId": "1559861135604797571",
+      "name": "步行立交",
+      "minZoom": 14,
+      "describe": "步行立交",
+      "source": "_zlevel_pedestrianRoad",
+      "parentId": "913814296896700418"
+    },
+    "source": "MERGE_2",
+    "source-layer": "_zlevel_pedestrianRoad",
+    "id": "1559861135533494425",
+    "type": "line",
+    "minzoom": 17
+  }
+]

@@ -293,6 +293,26 @@
       ]
     },
     {
+      "id": "scarab",
+      "name": "\u672c\u5730\u5c0f\u6a21\u578b\uff081.0\u7248\uff09",
+      "version": "0.1.0",
+      "api": 1,
+      "category": "perception_model",
+      "author": "Sniper-Eon",
+      "description": "\u4ec5\u4f9b\u79bb\u7ebf\u6d4b\u8bd5\uff0c\u9700\u5b89\u88c5\u5df2\u6821\u9a8c\u7684\u672c\u5730\u6a21\u578b\u3002\u4f18\u5148\u4f7f\u7528\u5916\u63a5\u52a0\u901f\u5668\u8fd0\u884c\u5927\u6a21\u578b\u3002\u672a\u8fde\u63a5\u52a0\u901f\u5668\u3001\u7f3a\u5c11\u5927\u6a21\u578b\u6587\u4ef6\u6216\u542f\u52a8\u5931\u8d25\u65f6\uff0c\u4f7f\u7528\u672c\u5730\u5c0f\u6a21\u578b\u3002\u4fdd\u7559\u539f\u6709\u89c4\u5212\u548c\u5df2\u4fdd\u5b58\u7684\u5c0f\u6a21\u578b\u9009\u62e9\u3002\u8bf7\u5728\u505c\u8f66\u540e\u5207\u6362\u5e76\u91cd\u542f\u3002",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/scarab-0.1.0.tar.gz",
+      "sha256": "81feb28d87442ea952da840fec3bd0a00bf381ce7885baa0eef06ea2cb5bf932",
+      "platform": {
+        "machine": "aarch64",
+        "python": "cpython-312"
+      },
+      "default": false,
+      "claims": [
+        "role:perception.model",
+        "process:scarab_modeld"
+      ]
+    },
+    {
       "id": "speed_card",
       "name": "Speed Card",
       "version": "1.0.4",

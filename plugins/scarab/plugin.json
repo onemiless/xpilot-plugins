@@ -1,0 +1,17 @@
+{
+  "id": "scarab",
+  "name": "本地小模型（1.0版）",
+  "version": "0.1.0",
+  "api": 1,
+  "use": "onroad",
+  "category": "perception_model",
+  "entry": "plugin:ScarabPlugin",
+  "author": "Sniper-Eon",
+  "description": "仅供离线测试，需安装已校验的本地模型。优先使用外接加速器运行大模型。未连接加速器、缺少大模型文件或启动失败时，使用本地小模型。保留原有规划和已保存的小模型选择。请在停车后切换并重启。",
+  "priority": 90,
+  "enable_param": "ExtScarab",
+  "claims": ["role:perception.model", "process:scarab_modeld"],
+  "platform": {"machine": "aarch64", "python": "cpython-312"},
+  "requires": {"host_api": ["run_local_model"], "hooks": ["role_processes", "processes"]},
+  "params": {"ExtScarab": {"type": "BOOL", "default": "0"}}
+}

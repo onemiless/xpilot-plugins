@@ -7,6 +7,8 @@ F2 the wrapper must pass those points through untouched, not drop or rewrite the
 F3 the missing-motion note is rate limited instead of firing every radar cycle;
 F4 the wrapper must not invent a RadarData when the receiver published nothing.
 """
+import pytest
+
 from opendbc.car import structs
 
 from ..motion_health import MOTION_WARN_INTERVAL_NS, MotionAwareRadar
@@ -87,3 +89,24 @@ def test_recovery_stops_the_note() -> None:
   for _ in range(5):
     wrapper.update([])
   assert wrapper.motion_missing_warnings == 0
+
+
+@pytest.mark.parametrize("age,warnings", [(0, 0), (150_000_000, 0), (150_000_001, 1), (-1, 1)])
+def test_live_health_after_suspend(monkeypatch, age, warnings):
+  from types import SimpleNamespace
+  from .. import motion_health
+  from ..motion_subscriber import MotionSubscriber
+  from .test_motion import Snapshot, Calibrator
+
+  sm = Snapshot()
+  sm.update = lambda timeout: None
+  monkeypatch.setattr(motion_health, "time", SimpleNamespace(monotonic_ns=lambda: 1_000_000_000))
+  monkeypatch.setattr(motion_health, "motion_clock", lambda: lambda: 3_000_000_000 + age)
+  monkeypatch.setattr(motion_health, "MotionSubscriber",
+                      lambda clock: MotionSubscriber(sm=sm, calibrator=Calibrator(), clock=clock))
+  wrapper = MotionAwareRadar(FakeRadar(True))
+  assert wrapper.update([]).points[0].trackId == 7
+  assert wrapper.motion_missing_warnings == warnings
+  injected = MotionAwareRadar(FakeRadar(True), clock=lambda: 3_000_000_000)
+  assert injected.update([]).points[0].trackId == 7
+  assert injected.motion_missing_warnings == 0

@@ -112,3 +112,12 @@ def test_batched_cycles_use_can_timestamps_for_high_speed_id_handover() -> None:
   assert result is not None and len(result.points) == 1
   assert result.points[0].trackId == 10 and result.points[0].dRel == pytest.approx(37.6)
   assert result.points[0].deprecated.measured
+
+
+def test_rcp_exposes_current_and_subsequent_frames() -> None:
+  radar = ARS408RadarInterface(structs.CarParams(radarUnavailable=False), structs.CarParamsSP(), clock=lambda: 0)
+  radar.update([(1, [(0x60A, bytes.fromhex("01000210"), 1)])])
+  mirror = radar.rcp
+  assert mirror is radar.parser.can_parser and mirror.vl[0x60A]["Obj_MeasCounter"] == 2
+  radar.update([(2, [(0x60A, bytes.fromhex("01000310"), 1)])])
+  assert mirror.vl[0x60A]["Obj_MeasCounter"] == 3

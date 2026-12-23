@@ -70,14 +70,31 @@
     "relative imports",
     "bundled absolute DBC path",
     "explicit optional motion encoder enabled argument; old flag compatibility retained",
-    "optional interface mount inversion argument; old default preserved"
+    "optional interface mount inversion argument; old default preserved",
+    "Direct decode for eight RX types, bounded immutable cache and lazy DBC mirror",
+    "Reuse the existing measurement-state set across tracker checks",
+    "Live BOOTTIME freshness and age-preserving timestamps in the caller clock domain"
   ],
   "activated_tx": false,
+  "runtime_tx": "When enabled, sensor_input speed 0x300 and yaw 0x301 only. No configuration or filter TX.",
   "motion_source": [
     {
       "path": "openpilot/sunnypilot/selfdrive/car/tesla/card_adapter.py",
       "sha256": "25345918060562fd877014977bb84c4dda2ce9f48490407c879db3b441cfbe13"
     }
   ],
-  "motion_changes": "Extract radar_yaw_rate_context only, inject existing PoseCalibrator, share 150ms freshness constant; no navigation/turn-signal/traffic-light adapters or live sends."
+  "motion_changes": "Calibrated radar_yaw_rate_context with 150 ms sample validity and 2 s extrinsics validity. Only the existing speed/yaw sensor_input rules are used.",
+  "offline_port": {
+    "base": "88bee7da04d783f783d684313a48c31e140b5b25",
+    "patches": [
+      {
+        "name": "p2_ars408_parser_only.patch",
+        "sha256": "e8091b50b000f5b2798c2d36094f51de7e68a1c5bcea58698217dcd92739ea58"
+      },
+      {
+        "name": "fix3_card_adapter_clock.patch",
+        "sha256": "4d08fb9266bc2ff75d9f16a0dd68fe1b15d6a3aeb881246ebfeb4bc1cb00ac1a"
+      }
+    ]
+  }
 }

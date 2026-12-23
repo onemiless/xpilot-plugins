@@ -8,15 +8,17 @@ from unittest.mock import patch
 
 import pytest
 from opendbc.car import structs
+from openpilot import cereal
 from openpilot.cereal import log
 
+from .. import motion as motion_module
 from ..plugin import ARS408
 from .test_transmitter import decode
 
 NOW = 3_000_000_000
 
 
-def fixture(inverted=True):
+def fixture(inverted=True, clock=None):
   params = SimpleNamespace(get_bool=lambda key: inverted if key == 'ExtARS408Inverted' else False)
   motion = log.DeviceMotion.new_message()
   motion.inputsOK = motion.sensorsOK = motion.posenetOK = True
@@ -33,7 +35,14 @@ def fixture(inverted=True):
   sm = Snapshot(deviceMotion=motion.as_reader(), extrinsicsCalibration=calibration.as_reader())
   for key in ('seen', 'valid', 'logMonoTime'):
     setattr(sm, key, dict.fromkeys(sm, NOW if key == 'logMonoTime' else True))
-  with patch('openpilot.cereal.messaging.SubMaster', return_value=sm):
+
+  def submaster(services):
+    assert services == ["deviceMotion", "extrinsicsCalibration"]
+    return sm
+
+  messaging = SimpleNamespace(SubMaster=submaster)
+  with patch.object(cereal, "messaging", messaging, create=True), \
+       patch.object(motion_module, "motion_clock", return_value=clock):
     plugin = ARS408(SimpleNamespace(brand='tesla'), params)
   cs = structs.CarState()
   cs.canValid = True
@@ -109,3 +118,41 @@ def test_host_manifest_and_sensor_input_rules():
     for field in spec['fields']:
       val = (raw >> field['bit_offset']) & ((1 << field['width']) - 1)
       assert field['min'] <= val <= field['max'] or val in field['exempt_values']
+
+
+@pytest.mark.parametrize("age", [0, 1, 149_999_999, 150_000_000, 150_000_001, -1])
+def test_after_suspend_preserves_sample_age_and_fails_closed(age):
+  card_now = 1_000_000_000
+  plugin, sm, cs = fixture(clock=lambda: NOW + age)
+  frames = plugin.control_sends(cs, None, card_now)
+  valid = 0 <= age <= 150_000_000
+  assert len(frames) == (2 if valid else 0)
+  assert plugin.motion_transmitter.yaw_rate_timestamp_ns == (card_now - age if valid else 0)
+  assert plugin.motion_transmitter.yaw_rate_valid(card_now) == valid
+  if valid:
+    sm.logMonoTime["deviceMotion"] = NOW + age + 1
+    assert plugin.control_sends(cs, None, card_now + 1) == []
+    assert not plugin.motion_transmitter.yaw_rate_valid(card_now + 1)
+
+
+def test_cache_never_freezes_the_clock_offset():
+  boot = NOW
+  plugin, sm, cs = fixture(clock=lambda: boot)
+  sm.logMonoTime["deviceMotion"] -= 7
+  assert plugin._motion.poll(900_000_000)[1] == 899_999_993
+  boot += 100_000_000
+  assert plugin._motion.poll(900_000_001)[1] == 799_999_994
+  boot += 50_000_000
+  assert plugin._motion.poll(900_000_002) == (None, 0)
+
+
+def test_live_clock_selection_and_replay(monkeypatch):
+  fake = SimpleNamespace(CLOCK_BOOTTIME=7, clock_gettime_ns=lambda key: NOW if key == 7 else 0)
+  monkeypatch.setattr(motion_module, "time", fake)
+  monkeypatch.delenv("REPLAY", raising=False)
+  assert motion_module.motion_clock()() == NOW
+  monkeypatch.setenv("REPLAY", "1")
+  assert motion_module.motion_clock() is None
+  monkeypatch.delenv("REPLAY")
+  monkeypatch.delattr(fake, "CLOCK_BOOTTIME")
+  assert motion_module.motion_clock() is None

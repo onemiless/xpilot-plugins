@@ -1,13 +1,13 @@
 {
   "id": "ars408",
-  "name": "ARS408 Radar Receiver",
-  "version": "0.3.0",
+  "name": "前向测距与目标检测（408）",
+  "version": "0.4.0",
   "api": 1,
   "use": "onroad",
   "category": "data_source",
   "entry": "plugin:ARS408",
   "author": "juyun86",
-  "description": "Independent ARS408 targets, tracking and diagnostics with calibrated vehicle motion input at 20 Hz.",
+  "description": "使用校准后的车辆运动数据，每秒更新20次前方目标信息，并提供诊断。",
   "priority": 100,
   "enable_param": "ExtARS408Enabled",
   "claims": [
@@ -226,7 +226,7 @@
   "settings": [
     {
       "key": "ExtARS408Inverted",
-      "label": "Radar mounted upside down"
+      "label": "传感器上下翻转安装"
     }
   ],
   "params": {

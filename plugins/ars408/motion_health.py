@@ -10,6 +10,7 @@ import time
 from opendbc.car.carlog import carlog
 
 from .constants import MOTION_MAX_AGE_NS
+from .motion import motion_clock
 from .motion_subscriber import MotionSubscriber
 from .transmitter import MAX_ABS_YAW_RATE_DEG_S
 
@@ -17,10 +18,11 @@ MOTION_WARN_INTERVAL_NS = 5_000_000_000
 
 
 class MotionAwareRadar:
-  def __init__(self, radar, *, clock=time.monotonic_ns, subscriber=None):
+  def __init__(self, radar, *, clock=None, subscriber=None):
     self._radar = radar
-    self._clock = clock
-    self._subscriber = subscriber if subscriber is not None else MotionSubscriber()
+    self._clock = time.monotonic_ns if clock is None else clock
+    self._subscriber = subscriber if subscriber is not None else MotionSubscriber(
+      clock=motion_clock() if clock is None else None)
     self._last_warn_ns = None
     self.motion_missing_warnings = 0
 

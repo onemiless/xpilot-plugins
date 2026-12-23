@@ -77,3 +77,10 @@ def test_cache_reuses_calibration_but_does_not_extend_sample_life():
   assert radar_yaw_rate_context(sm, 3_150_000_000, calibrator, cache)[0] == 0.2
   assert calibrator.feeds == 1
   assert radar_yaw_rate_context(sm, 3_150_000_001, calibrator, cache) == (None, 0)
+
+
+@pytest.mark.parametrize("age", [-1, 150_000_001])
+def test_sample_age_is_independent_of_service_time(age):
+  sm = Snapshot()
+  sm["deviceMotion"].timestamp -= age
+  assert radar_yaw_rate_context(sm, 3_000_000_000, Calibrator()) == (None, 0)

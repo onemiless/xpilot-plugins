@@ -5,9 +5,10 @@ from openpilot.tesla.plugin import Plugin
 class ARS408(Plugin):
   def __init__(self, CP, params):
     super().__init__(CP, params)
+    from .motion import motion_clock
     from .motion_subscriber import MotionSubscriber
     from .transmitter import ARS408Transmitter
-    self._motion = MotionSubscriber()
+    self._motion = MotionSubscriber(clock=motion_clock())
     self._next_motion_ns = 0
     self.motion_transmitter = ARS408Transmitter(
       enabled=True, mount_inverted=params.get_bool('ExtARS408Inverted'))

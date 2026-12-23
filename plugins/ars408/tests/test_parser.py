@@ -192,3 +192,51 @@ def test_direct_object_unpacking_matches_can_parser(packer: CANPacker) -> None:
       int(vq["Obj_ArelLong_rms"]), int(vq["Obj_ArelLat_rms"]), int(vq["Obj_Orientation_rms"]))
     assert (pe.raw_id, pe.a_rel, pe.object_class, pe.sensor_a_rel_lat, pe.sensor_orientation_deg, pe.length_m, pe.width_m) == pytest.approx(
       (ve["Obj_ID"], ve["Obj_ArelLong"], ve["Obj_Class"], ve["Obj_ArelLat"], ve["Obj_OrientationAngle"], ve["Obj_Length"], ve["Obj_Width"]))
+
+
+@pytest.mark.parametrize("diagnostic", [True, False])
+def test_signal_views_match_dbc(diagnostic):
+  from random import Random
+  from ..constants import ARS408_RX_DLC
+
+  rng = Random(408)
+  parser = ARS408Parser(diagnostic_fields=diagnostic)
+  reference = ARS408Parser(diagnostic_fields=diagnostic).can_parser
+  for stamp in range(1, 65):
+    for addr, dlc in ARS408_RX_DLC.items():
+      data = bytearray(rng.randbytes(dlc))
+      if addr == 0x201:
+        data[4] &= 0x9f  # Only valid sort indices.
+      frame = (addr, bytes(data), ARS408_BUS)
+      reference.update([(stamp, [frame])])
+      parser.parse(stamp, frame)
+      assert parser.can_parser.vl == reference.vl
+      assert parser.can_parser.ts_nanos == reference.ts_nanos
+      assert parser.can_parser.vl_all == reference.vl_all
+      assert parser.can_valid == reference.can_valid
+
+
+def test_late_parser_access_restores_last_frames_and_keeps_reference_live():
+  parser = ARS408Parser()
+  for stamp, payload in enumerate(("01000210", "02000310"), 1):
+    parser.parse(stamp, (0x60A, bytes.fromhex(payload), ARS408_BUS))
+    parser.parse(stamp, (0x700, bytes.fromhex("04220103"), ARS408_BUS))
+  parser.parse(3, (0x60A, bytes.fromhex("03000410"), ARS408_BUS))
+  mirror = parser.can_parser
+  assert mirror.vl[0x60A]["Obj_MeasCounter"] == 4 and mirror.ts_nanos[0x60A]["Obj_MeasCounter"] == 3
+  assert mirror.vl[0x700]["Version_MinorRelease"] == 34 and not mirror.vl_all[0x700]["Version_MinorRelease"]
+  parser.parse(4, (0x60A, bytes.fromhex("04000510"), ARS408_BUS))
+  assert mirror.vl[0x60A]["Obj_MeasCounter"] == 5
+
+
+def test_parse_accepts_non_bytes_payload():
+  parser = ARS408Parser()
+  parsed = parser.parse(1, (0x700, bytearray.fromhex("04220103"), ARS408_BUS))
+  assert parsed == SoftwareVersion(4, 34, 1, True, 1)
+
+
+def test_malformed_radar_state_is_rejected_without_raising():
+  parser = ARS408Parser()
+  # Invalid sort_index (0x7 in byte 4 bits 6..4) raises in RadarStateSnapshot and must fail closed.
+  assert parser.parse(1, (0x201, bytes([0xFF] * 8), ARS408_BUS)) is None
+  assert parser.rejected_frames == 1

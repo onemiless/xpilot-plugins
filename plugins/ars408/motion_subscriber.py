@@ -3,7 +3,7 @@ from .motion import radar_yaw_rate_context
 
 
 class MotionSubscriber:
-  def __init__(self, *, sm=None, calibrator=None):
+  def __init__(self, *, sm=None, calibrator=None, clock=None):
     if sm is None:
       from openpilot.cereal import messaging
       sm = messaging.SubMaster(['deviceMotion', 'extrinsicsCalibration'])
@@ -13,7 +13,13 @@ class MotionSubscriber:
     self._sm = sm
     self._calibrator = calibrator
     self._cache = {}
+    self._clock = clock
 
   def poll(self, now_ns):
     self._sm.update(0)
-    return radar_yaw_rate_context(self._sm, now_ns, self._calibrator, self._cache)
+    sample_now = now_ns if self._clock is None else self._clock()
+    yaw, stamp = radar_yaw_rate_context(self._sm, sample_now, self._calibrator, self._cache)
+    # Keep the cache in cereal time. The sender and health check use card time.
+    if not stamp:
+      return None, 0
+    return yaw, now_ns - (sample_now - stamp)

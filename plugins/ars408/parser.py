@@ -1,4 +1,5 @@
 import math
+from functools import lru_cache
 
 from opendbc.can import CANParser
 from opendbc.car.can_definitions import CanData
@@ -29,7 +30,7 @@ class ARS408Parser:
     # RadarPoint yRel/yvRel are left-positive, unlike the model's right-positive y.
     self.lateral_sign = -1.0 if mount_inverted else 1.0
     self.diagnostic_fields = diagnostic_fields
-    self.can_parser = CANParser(ARS408_DBC, [(name, math.nan) for name in MESSAGE_NAMES.values()], ARS408_BUS)
+    self._can_parser = CANParser(ARS408_DBC, [(name, math.nan) for name in MESSAGE_NAMES.values()], ARS408_BUS)
     if not diagnostic_fields:
       # Restrict only this parser's message states; the shared DBC stays complete
       # for offline diagnostics. These metadata fields are not used by tracking.
@@ -37,18 +38,28 @@ class ARS408Parser:
         (ARS408_QUALITY, {"Obj_ID", "Obj_ProbOfExist", "Obj_MeasState"}),
         (ARS408_EXTENDED, {"Obj_ID", "Obj_ArelLong", "Obj_Class", "Obj_Length", "Obj_Width"}),
       ):
-        state = self.can_parser.message_states[address]
+        state = self._can_parser.message_states[address]
         state.signals = [signal for signal in state.signals if signal.name in required]
-        for values in (self.can_parser.vl[address], self.can_parser.ts_nanos[address]):
+        for values in (self._can_parser.vl[address], self._can_parser.ts_nanos[address]):
           for name in list(values):
             if name not in required:
               del values[name]
     self.rejected_frames = 0
-    self._primed = False
+    # No ARS408 counters, checksums or alive checks. Keep the last wire frame
+    # per address until a diagnostic consumer requests the generic DBC views.
+    self._pending: dict[int, tuple[int, CanData]] | None = {}
+
+  @property
+  def can_parser(self) -> CANParser:
+    if self._pending is not None:
+      for timestamp, frame in self._pending.values():
+        self._can_parser.update([(timestamp, [frame])])
+      self._pending = None
+    return self._can_parser
 
   @property
   def can_valid(self) -> bool:
-    return bool(self.can_parser.can_valid)
+    return bool(self._can_parser.can_valid)
 
   def parse(self, timestamp: int, frame: CanData) -> ParsedFrame | None:
     address, data, bus = frame
@@ -56,75 +67,70 @@ class ARS408Parser:
       self.rejected_frames += 1
       return None
 
-    if not self._primed:
-      self.can_parser.update([(timestamp, [frame])])
-      self._primed = True
+    if type(data) is not bytes:
+      data = bytes(data)
+      frame = (address, data, bus)
+    try:
+      parsed = self._decode(address, data, self.lateral_sign, self.diagnostic_fields)
+    except ValueError:
+      self.rejected_frames += 1
+      return None
 
-    # Decode high-rate object cycle frames (0x60A..0x60D) and 0x204 directly from
-    # big-endian wire bytes to avoid per-frame Cython CANParser timeout sweeps in card.
-    if address == ARS408_STATUS:
-      return ObjectStatus(data[0], (data[1] << 8) | data[2], (data[3] >> 4) & 0xF)
+    if self._pending is None:
+      # Once exposed, even a retained reference must see fresh vl/ts_nanos.
+      self._can_parser.update([(timestamp, [frame])])
+    else:
+      self._pending.pop(address, None)
+      self._pending[address] = timestamp, frame
+
+    return parsed
+
+  # Identical object payloads recur across cycles. Parsed values are frozen,
+  # and only the wire data and these two settings affect their interpretation.
+  @staticmethod
+  @lru_cache(maxsize=512)
+  def _decode(address: int, b: bytes, lateral_sign: float, diagnostic_fields: bool) -> ParsedFrame | None:
+    # Motorola fields in ARS408.dbc.
     if address == ARS408_GENERAL:
-      v = int.from_bytes(data, "big")
-      sign = self.lateral_sign
-      return ObjectGeneral(
-        raw_id=data[0],
-        d_rel=((v >> 43) & 0x1FFF) * 0.2 - 500.0,
-        y_rel=sign * (((v >> 32) & 0x7FF) * 0.2 - 204.6),
-        v_rel=((v >> 22) & 0x3FF) * 0.25 - 128.0,
-        yv_rel=sign * (((v >> 13) & 0x1FF) * 0.25 - 64.0),
-        rcs=data[7] * 0.5 - 64.0,
-        dynamic_property=data[6] & 0x7,
-      )
+      x = ((b[1] << 5) | (b[2] >> 3)) * .2 - 500.
+      y = (((b[2] & 7) << 8) | b[3]) * .2 - 204.6
+      vx = ((b[4] << 2) | (b[5] >> 6)) * .25 - 128.
+      vy = (((b[5] & 63) << 3) | (b[6] >> 5)) * .25 - 64.
+      prop, rcs = b[6] & 7, b[7] * .5 - 64.
+      return ObjectGeneral(b[0], x, lateral_sign * y, vx, lateral_sign * vy, rcs, prop)
     if address == ARS408_QUALITY:
-      prob = (data[6] >> 5) & 0x7
-      mstate = (data[6] >> 2) & 0x7
-      if not self.diagnostic_fields:
-        return ObjectQuality(data[0], prob, mstate)
-      v = int.from_bytes(data, "big")
-      return ObjectQuality(
-        data[0], prob, mstate,
-        dist_long_rms=(data[1] >> 3) & 0x1F, dist_lat_rms=(v >> 38) & 0x1F,
-        vrel_long_rms=(data[2] >> 1) & 0x1F, vrel_lat_rms=(v >> 28) & 0x1F,
-        arel_long_rms=(v >> 23) & 0x1F, arel_lat_rms=(data[4] >> 2) & 0x1F,
-        orientation_rms=(v >> 13) & 0x1F,
-      )
+      probability, state = b[6] >> 5, (b[6] >> 2) & 7
+      if not diagnostic_fields:
+        return ObjectQuality(b[0], probability, state)
+      rms = (b[1] >> 3, ((b[1] & 7) << 2) | (b[2] >> 6), (b[2] >> 1) & 31,
+             ((b[2] & 1) << 4) | (b[3] >> 4), ((b[3] & 15) << 1) | (b[4] >> 7),
+             (b[4] >> 2) & 31, ((b[4] & 3) << 3) | (b[5] >> 5))
+      return ObjectQuality(b[0], probability, state, *rms)
     if address == ARS408_EXTENDED:
-      v = int.from_bytes(data, "big")
-      a_rel = ((v >> 45) & 0x7FF) * 0.01 - 10.0
-      obj_cls = data[3] & 0x7
-      length_m = data[6] * 0.2
-      width_m = data[7] * 0.2
-      if not self.diagnostic_fields:
-        return ObjectExtended(data[0], a_rel, obj_cls, length_m=length_m, width_m=width_m)
-      return ObjectExtended(
-        data[0], a_rel, obj_cls,
-        sensor_a_rel_lat=((v >> 36) & 0x1FF) * 0.01 - 2.5,
-        sensor_orientation_deg=((v >> 22) & 0x3FF) * 0.4 - 180.0,
-        length_m=length_m, width_m=width_m,
-      )
-    if address == ARS408_FILTER_STATE_CONFIG:
-      return self._parse_filter_state(data)
-
-    self.can_parser.update([(timestamp, [frame])])
-    values = self.can_parser.vl[MESSAGE_NAMES[address]]
+      ax = ((b[1] << 3) | (b[2] >> 5)) * .01 - 10.
+      cls, length, width = b[3] & 7, b[6] * .2, b[7] * .2
+      if not diagnostic_fields:
+        return ObjectExtended(b[0], ax, cls, length_m=length, width_m=width)
+      ay = (((b[2] & 31) << 4) | (b[3] >> 4)) * .01 - 2.5
+      angle = ((b[4] << 2) | (b[5] >> 6)) * .4 - 180.
+      return ObjectExtended(b[0], ax, cls, ay, angle, length, width)
+    if address == ARS408_STATUS:
+      count, counter, version = b[0], (b[1] << 8) | b[2], b[3] >> 4
+      return ObjectStatus(count, counter, version)
     if address == ARS408_VERSION:
-      return SoftwareVersion(
-        int(values["Version_MajorRelease"]), int(values["Version_MinorRelease"]), int(values["Version_PatchLevel"]),
-        bool(values["Version_ExtendedRange"]), int(values["Version_CountryCode"]),
-      )
+      return SoftwareVersion(b[0], b[1], b[2], bool(b[3] & 2), b[3] & 1)
     if address == ARS408_RADAR_STATE:
-      return RadarStateSnapshot(
-        interference=bool(values["RadarState_Interference"]), voltage_error=bool(values["RadarState_Voltage_Error"]),
-        temporary_error=bool(values["RadarState_Temporary_Error"]), temperature_error=bool(values["RadarState_Temperature_Error"]),
-        persistent_error=bool(values["RadarState_Persistent_Error"]), sensor_id=int(values["RadarState_SensorID"]),
-        output_type=int(values["RadarState_OutputTypeCfg"]), quality_enabled=bool(values["RadarState_SendQualityCfg"]),
-        extended_enabled=bool(values["RadarState_SendExtInfoCfg"]), motion_rx_state=int(values["RadarState_MotionRxState"]),
-        max_distance_m=int(values["RadarState_MaxDistanceCfg"]), nvm_read_status=int(values["RadarState_NVMReadStatus"]),
-        nvm_write_status=int(values["RadarState_NVMwriteStatus"]), sort_index=int(values["RadarState_SortIndex"]),
-        ctrl_relay_enabled=bool(values["RadarState_CtrlRelayCfg"]), rcs_threshold=int(values["RadarState_RCS_Threshold"]),
-      )
-    return FilterStateHeader(int(values["FilterState_NofClusterFilterCfg"]), int(values["FilterState_NofObjectFilterCfg"]))
+      read, write = (b[0] >> 6) & 1, b[0] >> 7
+      distance = ((b[1] << 2) | (b[2] >> 6)) * 2
+      voltage, temporary, temperature, interference, persistent = ((b[2] >> i) & 1 for i in range(1, 6))
+      sensor, sort, relay = b[4] & 7, (b[4] >> 4) & 7, (b[5] >> 1) & 1
+      output, quality, extended = (b[5] >> 2) & 3, (b[5] >> 4) & 1, (b[5] >> 5) & 1
+      motion, threshold = b[5] >> 6, (b[7] >> 2) & 7
+      return RadarStateSnapshot(bool(interference), bool(voltage), bool(temporary), bool(temperature), bool(persistent),
+                                sensor, output, bool(quality), bool(extended), motion, distance, read, write, sort, bool(relay), threshold)
+    if address == ARS408_FILTER_STATE_HEADER:
+      return FilterStateHeader(b[0] >> 3, b[1] >> 3)
+    return ARS408Parser._parse_filter_state(b)
 
   @staticmethod
   def _parse_filter_state(data: bytes) -> FilterStateRecord | None:

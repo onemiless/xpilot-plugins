@@ -1,5 +1,6 @@
 import time
 from collections.abc import Callable
+from functools import cached_property
 
 from opendbc.car import structs
 from opendbc.car.can_definitions import CanData
@@ -21,11 +22,15 @@ class ARS408RadarInterface(RadarInterfaceBase):
     super().__init__(CP, CP_SP)
     self._clock = clock
     self.parser = ARS408Parser(diagnostic_fields=False, **({"mount_inverted": mount_inverted} if mount_inverted is not None else {}))
-    self.rcp = self.parser.can_parser
+    del self.rcp  # Remove RadarInterfaceBase placeholder for the lazy DBC view.
     self.assembler = ARS408CycleAssembler()
     self.tracker = ARS408Tracker()
     self.diagnostics = ARS408Diagnostics(self._clock())
     self.radar_off_can = bool(CP.radarUnavailable)
+
+  @cached_property
+  def rcp(self):
+    return self.parser.can_parser
 
   def update(self, can_packets: list[tuple[int, list[CanData]]]) -> structs.RadarDataT | None:
     if self.radar_off_can:

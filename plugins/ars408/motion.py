@@ -4,10 +4,19 @@ Pure snapshot consumer: the caller supplies its PoseCalibrator and optional cach
 No subscription, CAN transmission or fallback to uncalibrated CarState.yawRate.
 """
 import math
+import os
+import time
 
 from .constants import MOTION_MAX_AGE_NS
 
 RADAR_CALIBRATION_MAX_AGE_NS = 2_000_000_000
+
+
+def motion_clock():
+  # In card replay the caller already supplies the log timestamp.
+  if "REPLAY" not in os.environ and hasattr(time, "CLOCK_BOOTTIME"):
+    return lambda: time.clock_gettime_ns(time.CLOCK_BOOTTIME)
+  return None
 
 
 def radar_yaw_rate_context(sm, now_ns: int, calibrator, cache: dict | None = None) -> tuple[float | None, int]:

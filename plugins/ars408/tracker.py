@@ -7,6 +7,7 @@ from .constants import (
 from .models import AssembledObject, CycleResult, TrackedObject, TrackerResult
 
 
+MEASUREMENT_STATES = frozenset(state.value for state in MeasurementState)
 NEW_TRACK_MIN_PROBABILITY = 3
 ESTABLISHED_TRACK_MIN_PROBABILITY = 2
 TRACK_GRACE_CYCLES = 2
@@ -58,7 +59,7 @@ def rejection_reason(obj: AssembledObject, *, established: bool, ever_measured: 
   state = obj.quality.measurement_state
   probability = obj.quality.probability
   general = obj.general
-  if state not in tuple(state.value for state in MeasurementState) or state in (
+  if state not in MEASUREMENT_STATES or state in (
     MeasurementState.DELETED, MeasurementState.DELETED_FOR_MERGE,
   ):
     return RejectionReason.INVALID

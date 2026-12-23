@@ -1,61 +1,27 @@
-# ARS408 Radar Receiver
+# 前向测距与目标检测（408）
 
-Migration order confirmed by the owner: radar was installed first; overtaking
-was added later. Complete the radar integration independently before resuming
-navigation/overtaking work. Neither feature is a prerequisite for this driver.
+本插件独立接入前向毫米波雷达，源自车辆原有实现 `6db98169cfefd6e7e4bd1f3bdaaf70623f79750d`。原车先安装雷达，后加入超车功能。雷达接入独立验证，不依赖导航、变道或超车策略。报文定义随包提供并按绝对路径加载，不改动全局搜索路径。
 
-An independent `source:radar` plugin extracted from the user's working C3XL
-commit `6db98169cfefd6e7e4bd1f3bdaaf70623f79750d`. No navigation imports, route
-decisions, lane changes or overtaking policy live here. The DBC is bundled and
-loaded by absolute package path, without changing opendbc or global DBC paths.
+保留传感器解码、倒装坐标转换、质量判断、完整及部分周期组装、目标关联和短时保留、去重、卡车回波处理及诊断。通过 `radar_interface` 返回标准 `RadarData`，不改动原车标志或备用接收器。
 
-The receiver preserves sensor decode, upside-down coordinate conversion,
-quality states, exact/partial cycle assembly, track association/grace, duplicate
-suppression, truck-echo handling and diagnostics. It returns standard RadarData
-through the existing host radar_interface hook. Enabling an external receiver
-does not modify factory CP/CP_SP flags or the original fallback receiver.
+## 0.4.0 接收与计时
 
-## Upstream sensor_input runtime rules (0.3.0)
+八类接收帧全部直接解码，有界缓存共享不可变数据。访问 `rcp` 时启用实时信号镜像。实时订阅使用 `CLOCK_BOOTTIME` 判断新鲜度，换算到接收进程时钟时保留样本年龄。回放使用日志时间戳。
 
-The plugin uses `control_sends` at 20 Hz and declares upstream `template_clone.v1`
-rules with `sensor_input` (`0x300` speed and `0x301` yaw rate on bus 1, gated by
-fresh `0x60A` radar status presence, rate, collision and mode checks in the
-upstream rule engine).
+本地三段行程共 177 个完整秒。按每帧 125 位、速率 500 kbit/s 估算，1号总线接收负载中位数、第95百分位和峰值分别为 73.25%、93.33% 和 95.40%。这些数字是流量估算值。单独统计的 `0x60E` 告警帧峰值每秒 896 帧，与 `0x400` 和 `0x408` 激活变化同时出现。保持告警流量不变时，离线仅限制纵向距离为 0 至 250 m 可减少 1.91% 的接收帧。收窄横向范围或将存在概率等级下限设为 2 均会改变跟踪结果。样本缺少合并报告，应保留现有配置，先在隔离台架核对路由。过滤设置可能自动持久化，查询也只在台架执行。
 
-`motion.py` and `motion_subscriber.py` maintain calibrated `deviceMotion`
-extraction: 150 ms motion freshness, 2 s calibration freshness, sensor health,
-finite values, calibrated axes and cache invalidation. Plugin-owned subscriptions
-use `deviceMotion` and `extrinsicsCalibration`, polling with timeout zero. The
-send callback clears its old yaw before each poll. Invalid CAN speed or
-missing/stale calibrated motion stops both sends; zero yaw and Tesla
-`CarState.yawRate` are never substituted. `MotionAwareRadar` logs rate-limited
-missing-motion warnings without relabelling healthy radar point output as
-unavailable, and exceptions fall back to the host's stock receiver.
+## 运动输入与运行规则
 
-NVM configuration/filter writes (`0x200` / `0x202`) are intentionally omitted:
-the radar's persistent NVM configuration (object and quality output, sensor ID 0)
-is provisioned once on the bench and never kept open on the vehicle CAN bus.
-Disable/uninstall while parked and restart to release claims and omit its rules.
-No private configuration, raw socket, background process or additional parameter
-is introduced for transmission. Settings and subscriptions are fixed per drive.
+通过 `control_sends` 以 20 Hz 提供车速和横摆角速度，分别使用1号总线的 `0x300` 和 `0x301`。声明 `template_clone.v1` 和 `sensor_input` 规则，由宿主检查 `0x60A` 雷达状态时效、速率、冲突和工作模式。
 
-Enable only while parked, with compatible firmware and the correct sensor configuration, then
-restart. CAN bus is 1, sensor ID 0, expected object output/quality and a 200-250 m even maximum distance follow the CP-supported range. Mount inversion defaults true to preserve
-this user's confirmed old installation; set it to match the actual installation,
-never infer orientation from radar model. Settings are read at drive startup.
+独立订阅 `deviceMotion` 与 `extrinsicsCalibration`，每次轮询前清空旧横摆角速度。检查传感器健康、有限值、校准坐标轴和缓存失效，运动数据时限为 150 ms，校准时限为 2 s。车速无效、运动数据缺失或过期时，两类发送都停止，不以零值或原车横摆角速度代替。缺失运动数据时限频记录日志，保留健康的雷达目标输出。发生异常时由宿主回退到原有接收器。
 
-Only one source:radar provider wins. Other radar models get independent packages;
-this plugin makes no compatibility claim for them. Radar errors and unknown or
-unmeasured targets must not be taken as proof that adjacent lanes are clear.
-The existing host falls back to its original receiver on exceptions; consumers
-cannot infer the current source/coverage from the selected manifest alone.
+## 安装与使用
 
-## Provenance and validation
+仅在停车且固件与传感器配置匹配时启用，随后重启。使用1号总线、编号0的传感器，开启目标与质量输出，最大距离取车辆参数支持的 200 至 250 m 范围内的偶数。默认倒装沿用原车安装方式，应按实际朝向设置。每次行程开始时读取设置。
 
-`source.json` lists exact source hashes and narrowly scoped port changes.
-Existing decoder/cycle/diagnostic/tracker/truck-echo/interface/encoder tests were
-ported before implementation; test fixture imports and DBC lookup are local.
-The receiver, tracker and filter algorithms were not rewritten.
+本插件不写入 `0x200` 或 `0x202`，持久配置只在台架完成。无专用套接字、额外进程或隐藏发送参数。停车后停用或卸载并重启，可释放资源和规则。每次仅一个插件取得 `source:radar`。其他型号需单独验证。传感器报错、未知或未测量的目标都不能证明邻道畅通。从已选插件也无法判断当前实际数据源或覆盖范围。
 
-Tests validate code and synthetic frames. Actual new-plugin vehicle use and
-full old-system feature equivalence require later integration acceptance.
+## 来源与验证
+
+`source.json` 记录来源摘要和移植范围。解码、周期、诊断、跟踪、卡车回波、接口及编码测试使用包内依赖。现有测试覆盖代码和合成帧，车辆运行效果与旧系统完整等价性仍需集成验证。

@@ -293,6 +293,22 @@
       ]
     },
     {
+      "id": "smart_lead",
+      "name": "\u524d\u8f66\u8def\u5f84\u6a2a\u5411\u8f85\u52a9",
+      "version": "0.4.0",
+      "api": 1,
+      "category": "lateral_planning",
+      "author": "Sniper-Eon / xpilot-antijerk",
+      "description": "\u6309\u524d\u8f66\u884c\u9a76\u8def\u5f84\u5fae\u8c03\u8f6c\u5411\uff0c\u9700\u540c\u65f6\u5f00\u542f\u4e24\u4e2a\u5f00\u5173\u3002",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/smart_lead-0.4.0.tar.gz",
+      "sha256": "b2afdc01025e5d402b22595cc74cc4ff4b012baba160bb02a2410a5026fc9d2f",
+      "platform": null,
+      "default": false,
+      "claims": [
+        "lat.correction"
+      ]
+    },
+    {
       "id": "speed_card",
       "name": "Speed Card",
       "version": "1.0.4",

@@ -1,0 +1,37 @@
+{
+  "id": "smart_lead",
+  "name": "前车路径横向辅助",
+  "version": "0.4.0",
+  "api": 1,
+  "use": "onroad",
+  "category": "lateral_planning",
+  "entry": "plugin:SmartLead",
+  "author": "Sniper-Eon / xpilot-antijerk",
+  "description": "按前车行驶路径微调转向，需同时开启两个开关。",
+  "priority": 110,
+  "enable_param": "ExtSmartLead",
+  "claims": [
+    "lat.correction"
+  ],
+  "requires": {
+    "hooks": [
+      "lat_correction"
+    ]
+  },
+  "params": {
+    "ExtSmartLead": {
+      "type": "BOOL",
+      "default": "0"
+    },
+    "ExtSmartLeadLatTrack": {
+      "type": "BOOL",
+      "default": "0"
+    }
+  },
+  "settings": [
+    {
+      "key": "ExtSmartLeadLatTrack",
+      "label": "跟随前车路径（试验）"
+    }
+  ]
+}

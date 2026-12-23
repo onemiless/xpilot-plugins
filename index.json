@@ -293,6 +293,25 @@
       ]
     },
     {
+      "id": "park_uss",
+      "name": "\u505c\u8f66\u4e0e\u4f4e\u901f\u8d85\u58f0\u6d4b\u8ddd\u8f85\u52a9",
+      "version": "0.1.0",
+      "api": 1,
+      "category": "lateral_planning",
+      "author": "juyun86",
+      "description": "\u663e\u793a\u524d\u540e\u8ddd\u79bb\uff0c\u53ef\u5f00\u542f\u8fd1\u8ddd\u63d0\u9192\u3001\u8d77\u6b65\u9650\u5236\u548c\u4f4e\u901f\u8f6c\u5411\u5fae\u8c03\u3002\u5f00\u542f\u8f6c\u5411\u524d\u8bf7\u5148\u505c\u8f66\u786e\u8ba4\u524d\u6392\u6b21\u5e8f\u3002",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/park_uss-0.1.0.tar.gz",
+      "sha256": "edd4157eabeba1b4c522c729ad38e61a364f48d3b81c8ee654d8155ebfab602e",
+      "platform": null,
+      "default": false,
+      "claims": [
+        "msg:uss.state",
+        "alert",
+        "plan.filter",
+        "lat.correction"
+      ]
+    },
+    {
       "id": "speed_card",
       "name": "Speed Card",
       "version": "1.0.4",

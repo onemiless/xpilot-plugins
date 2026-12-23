@@ -1,0 +1,31 @@
+{
+  "id": "park_uss",
+  "name": "停车与低速超声测距辅助",
+  "version": "0.1.0",
+  "api": 1,
+  "use": "onroad",
+  "category": "lateral_planning",
+  "entry": "plugin:ParkUss",
+  "author": "juyun86",
+  "description": "显示前后距离，可开启近距提醒、起步限制和低速转向微调。开启转向前请先停车确认前排次序。",
+  "priority": 100,
+  "enable_param": "ExtParkUssEnabled",
+  "claims": ["msg:uss.state", "alert", "plan.filter", "lat.correction"],
+  "requires": {
+    "hooks": ["__init__", "observe_can", "publish_state", "alert_source", "plan_filter", "lat_correction"],
+    "msg": ["uss.state"]
+  },
+  "settings": [
+    {"key": "ExtParkUssFrontReversed", "label": "前排次序翻转（停车确认后开启）"},
+    {"key": "ExtParkUssAlerts", "label": "近距提醒（仅前方过近时响）"},
+    {"key": "ExtParkUssLongGuard", "label": "起步限制与低速减速"},
+    {"key": "ExtParkUssLatNudge", "label": "小路转向微调"}
+  ],
+  "params": {
+    "ExtParkUssEnabled": {"type": "BOOL", "default": "0"},
+    "ExtParkUssFrontReversed": {"type": "BOOL", "default": "0"},
+    "ExtParkUssAlerts": {"type": "BOOL", "default": "0"},
+    "ExtParkUssLongGuard": {"type": "BOOL", "default": "0"},
+    "ExtParkUssLatNudge": {"type": "BOOL", "default": "0"}
+  }
+}

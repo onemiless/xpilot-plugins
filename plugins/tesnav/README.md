@@ -1,59 +1,24 @@
-# TesNav Navigation
+# 手机导航
 
-Version 0.6.0 combines phone destination/guidance over a self-contained `wlan0`
-LAN UDP 4213 receiver (`ingress.py`) with asynchronous MineData online route/map
-inputs for the separate `nav_model` plugin. It does not itself steer, change
-lanes, send CAN frames or control indicators, and requires zero host-specific
-navigation hooks (`requires.hooks` uses only standard `processes`, `long_target`,
-`observe_can`, and `publish_state`).
+0.6.1 通过无线网络接收手机发送的目的地和导航指引，异步获取路线和地图，供独立的导航模型使用。插件不直接转向、变道、发送车辆总线报文或控制转向灯。仅使用标准接口 `processes`、`long_target`、`observe_can` 和 `publish_state`。
 
-## Security & LAN UDP 4213 boundary (`ingress.py`)
+## 连接与配对
 
-- **Interface & peer filtering**: Admits IPv4 UDP datagrams on port 4213 only when
-  Linux `IP_PKTINFO` identifies `wlan0` as the incoming interface and the source
-  address is RFC1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`); CGNAT
-  (`100.64.0.0/10`), loopback and cellular/WAN interfaces are dropped. Interface
-  index and active `source:navigation` ownership (`plugins.owner`) are rechecked
-  once per second; losing ownership immediately closes the socket.
-- **Rate & size caps**: Datagrams are capped at 8192 bytes, 100 packets/s total,
-  and 20 packets/s per peer. Outgoing v3 acknowledgements (`<= 2048` bytes) reply
-  at most once within 0.5 s to the latest admitted peer.
-- **Authentication & pairing model**: Private IP and `wlan0` interface filtering
-  are not cryptographic phone authentication. Use a trusted Wi-Fi/hotspot LAN.
-  New peers or foreign sessions can pair only while parked (`host_api.parked`);
-  strict session ID, monotonic sequence, freshness and replay checkpoints (metadata
-  only, never coordinates) are persisted under `host_api.data_dir(TesNav)`.
-- **Bounded HTTPS fetch**: `ingress.fetch_https()` performs stdlib `urllib.request`
-  GETs on HTTPS port 443 (`<= 2 MiB`, 15 s timeout, no embedded credentials or URL
-  fragments) on a background worker thread, masking credential-bearing URLs on error.
+- 仅接收经 `IP_PKTINFO` 确认从 `wlan0` 进入的 4213 端口数据报。源地址限于 `10.0.0.0/8`、`172.16.0.0/12` 和 `192.168.0.0/16`。拒绝运营商共享地址、回环及外网流量。每秒复查接口编号和导航源归属，失去归属后立即关闭连接。
+- 每包不超过 8192 字节，每秒总计 100 包、每端 20 包。第3版确认包最多 2048 字节，0.5 秒内最多向最新有效来源回复一次。
+- 私网和接口筛选不能验证手机身份，请使用可信无线网络。仅在停车时配对新设备或切换会话。检查会话编号、递增序号和时效，数据目录仅保存防重放元信息，不记录坐标。
+- 后台线程仅通过加密连接向 443 端口请求数据，限制为 2 MiB 和 15 秒。不允许嵌入凭据或地址片段，出错时隐藏含凭据的地址。
 
-## Live route, map & `navigation.model.v1` publication
+## 路线、地图与引导
 
-- `ExtMineDataKey` holds the optional MineData route key; `MapboxPublicKey` (when
-  present in `Params`) supplies optional Mapbox Streets v8 vector road context.
-- GCJ-02 responses are converted to WGS84 locally; `msg:navigation.model.v1`
-  carries `version`, `session`, `revision`, `source_ns`, lossless zlib/base64
-  256x256 grayscale map pixels and the 47-element maneuver vector (`<= 16 KiB`),
-  expiring under the 500 ms fix budget.
-- Read-only OEM CAN observations (`observe_can` / `publish_state`) publish
-  `msg:navigation.vehicle.v1` at 10 Hz (`valid_for_ms=250`) and forward bounded
-  `vehicleTelemetry` in UDP acknowledgements without opening a raw CAN reader in
-  `tesnavd`.
-- `tesnavd` publishes `navInstruction` and `navRoute`, clearing both when data
-  expires or the process exits. UI strings in `ui.py` are pure ASCII wrapped in
-  `tr(...)` for localization.
+可选路线服务密钥为 `ExtMineDataKey`，可选道路矢量数据密钥为 `MapboxPublicKey`。本地将 `GCJ-02` 转为 `WGS84`。消息 `navigation.model.v1` 含版本、会话、修订号、源时间、无损压缩的 256×256 灰度地图和 47 维指引，最多 16 KiB，定位有效期 500 ms。
 
-## Optional turn slowdown
+只读原车数据，以 10 Hz 发布 `navigation.vehicle.v1`，有效期 250 ms，确认包可携带限长车辆信息。导航进程不另开总线读取器。发布 `navInstruction` 和 `navRoute`，过期或退出时清空。导航卡片和转向横幅使用中文，路名按来源原样保留。
 
-`ExtTesNavSlowdown` defaults off. When enabled on Tesla openpilot longitudinal
-control, `long_target` only proposes a lower cruise speed ceiling within 2 km of
-an active turn (`sqrt(turn_speed^2 + 2*1.2*max(distance-10, 0))`); stock lead
-following, MPC, collision checks and Panda limits remain authoritative, and user
-override or route/authority loss latches slowdown off until offroad.
+## 转弯减速
 
-## Verification scope
+默认关闭。启用后，仅在特斯拉纵向辅助生效且距有效转弯不超过 2 km 时，按 `sqrt(turn_speed² + 2×1.2×max(distance−10, 0))` 提议降低巡航速度上限。跟车、规划、碰撞检查和硬件限制仍然有效。人工接管、路线失效或失去控制权后，本次行程不再减速。
 
-Run `pytest plugins/tesnav` and `python3 plugins/tesnav/tests/receiver_e2e.py`
-(isolated Linux UDP -> admission -> ACK -> cereal -> expiry/rebind), followed by
-`tools/build_index.py --check` and `store_e2e.py`. Host/CI and parked C3 process
-checks do not substitute for live phone interoperability or on-road validation.
+## 验证
+
+运行 `pytest plugins/tesnav`、`python3 plugins/tesnav/tests/receiver_e2e.py`、`tools/build_index.py --check` 和 `store_e2e.py`。隔离测试检查接收、准入、回复、消息、过期与重新绑定。宿主和停车测试不能替代手机互通和道路验证。

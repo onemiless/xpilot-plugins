@@ -44,6 +44,7 @@ def test_canonical_app_snapshot_and_ack():
   nav = instruction(store.current(NOW, 10.1), NOW)
   assert nav['maneuverDistance'] == 80 and nav['maneuverModifier'] == 'left'
   assert nav['lanes'][0]['active']
+  assert nav['maneuverPrimaryText'] == '左转' and nav['maneuverSecondaryText'] == 'Next Road'
 
 
 @pytest.mark.parametrize('change', [

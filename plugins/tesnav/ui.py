@@ -2,15 +2,11 @@
 import pyray as rl
 
 from openpilot.system.ui.lib.application import FontWeight
-from openpilot.system.ui.lib.multilang import tr
 from openpilot.tesla.ui.tile import Tile, text, text_w
 from openpilot.tesla.ui.tiles import TileSpec
 
-DIRECTION_TEXT = {
-  'left': 'Turn left', 'slight left': 'Slight left', 'sharp left': 'Sharp left',
-  'right': 'Turn right', 'slight right': 'Slight right', 'sharp right': 'Sharp right',
-  'uturn': 'U-turn', 'straight': 'Straight', 'merge': 'Merge',
-}
+from .state import DIRECTION_TEXT
+
 ARROW_PATH = {
   'straight': [(0, 0.62), (0, -0.55)],
   'left': [(0, 0.62), (0, -0.15), (-0.55, -0.15)],
@@ -29,14 +25,14 @@ def _distance(m):
 
 
 class TesNavTile(Tile):
-  SPEC = TileSpec('tesnav', 'TesNav Navigation', sizes=('small',), services=('navInstruction',),
+  SPEC = TileSpec('tesnav', '手机导航', sizes=('small',), services=('navInstruction',),
                   show='always', hz=10, order=61)
 
   def state(self, sm):
     if not sm.valid['navInstruction'] or not sm.alive['navInstruction']:
       return None
     nav = sm['navInstruction']
-    lanes = ''.join('*' if lane.active else 'o' for lane in nav.lanes) if nav.lanes else ''
+    lanes = ''.join('●' if lane.active else '○' for lane in nav.lanes) if nav.lanes else ''
     return (round(nav.maneuverDistance), round(nav.distanceRemaining), round(nav.timeRemaining),
             nav.maneuverModifier, lanes)
 
@@ -65,27 +61,35 @@ class TesNavTile(Tile):
   def draw(self, rect, size, state):
     rl.draw_rectangle_rec(rect, rl.Color(*self.COLOR, 255))
     if not state:
-      text(FontWeight.SEMI_BOLD, tr('Waiting for live phone navigation'), rect.x + 14, rect.y + 14, 20)
+      text(FontWeight.SEMI_BOLD, '等待手机导航', rect.x + 14, rect.y + 14, 20)
       return
     maneuver, remain, eta_s, modifier, lanes = state
     side = min(rect.width, rect.height)
-    label = tr(DIRECTION_TEXT[modifier]) if modifier in DIRECTION_TEXT else (modifier or '')
+    label = DIRECTION_TEXT.get(modifier, '转向' if modifier else '')
     if label:
       text(FontWeight.SEMI_BOLD, label, rect.x + 14, rect.y + 8, max(18, int(side * 0.1)))
     self._arrow(rect.x + rect.width / 2, rect.y + rect.height * 0.45, side * 0.29, modifier)
     dist = _distance(maneuver)
     font = max(24, int(side * 0.19))
+    while font > 16 and text_w(FontWeight.SEMI_BOLD, dist, font) > rect.width - 8:
+      font -= 1
     text(FontWeight.SEMI_BOLD, dist, rect.x + (rect.width - text_w(FontWeight.SEMI_BOLD, dist, font)) / 2,
          rect.y + rect.height * 0.64, font)
     parts = []
     if remain > 0:
-      parts.append(tr('Rem {}').format(_distance(remain)))
+      parts.append('余' + _distance(remain))
     if eta_s > 0:
-      parts.append(tr('{} min').format(max(1, round(eta_s / 60))))
+      parts.append(f'{max(1, round(eta_s / 60))}分钟')
     if lanes:
       parts.append(lanes)
     if parts:
       line = '  '.join(parts)
       font = max(13, int(side * 0.07))
+      while font > 10 and text_w(FontWeight.SEMI_BOLD, line, font) > rect.width - 8:
+        font -= 1
+      if lanes and text_w(FontWeight.SEMI_BOLD, line, font) > rect.width - 8:
+        line = '  '.join(parts[:-1])
+        text(FontWeight.SEMI_BOLD, lanes, rect.x + (rect.width - text_w(FontWeight.SEMI_BOLD, lanes, font)) / 2,
+             rect.y + rect.height * 0.92, font, rl.Color(*DIM))
       text(FontWeight.SEMI_BOLD, line, rect.x + (rect.width - text_w(FontWeight.SEMI_BOLD, line, font)) / 2,
            rect.y + rect.height * 0.86, font, rl.Color(*DIM))

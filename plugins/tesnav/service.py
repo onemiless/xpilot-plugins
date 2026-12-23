@@ -16,7 +16,7 @@ from .protocol import parse_snapshot
 from .clock_sync import clock_probe
 from .phone_fix import PhoneFixStore
 from .route import RouteStore
-from .state import NavigationStore, instruction
+from .state import NavigationStore, banner_text, instruction
 from .minedata_worker import MineDataWorker
 from .live_navigation import SOURCE_TTL_NS, LiveNavigation, road_inputs_current
 
@@ -24,44 +24,6 @@ REPLAN_COOLDOWN_S = 10.  # s between automatic re-plans after the fix leaves the
 from .live_packet import KIND, without_road_context
 from .vehicle_gps import (CAR_SPEED_MAX_AGE_NS, PHONE_MAX_AGE_NS, phone_observation, telemetry,
                           model_observation, with_car_speed)
-
-# Banner text mirrors what official navd shows: it forwards the map provider's instruction text
-# (Mapbox "Turn right onto X"), so compose the same wording from the maneuver type/modifier.
-_TURN_TEXT = {
-  'straight': ('直行', 'Straight'), 'left': ('左转', 'Turn left'), 'right': ('右转', 'Turn right'),
-  'slight left': ('稍向左转', 'Slight left'), 'slight right': ('稍向右转', 'Slight right'),
-  'sharp left': ('向左急转', 'Sharp left'), 'sharp right': ('向右急转', 'Sharp right'),
-  'uturn': ('掉头', 'U-turn'),
-}
-_KIND_TEXT = {
-  'fork': ('靠', 'Keep'), 'merge': ('汇入车流', 'Merge'), 'roundabout': ('进入环岛', 'Enter roundabout'),
-  'arrive': ('到达目的地', 'Arrive at destination'), 'continue': ('继续直行', 'Continue'),
-}
-_LANG = {'at': 0.0, 'zh': True}
-
-
-def ui_chinese(params):
-  now = time.monotonic()
-  if now - _LANG['at'] > 5.0:
-    _LANG['at'] = now
-    try:
-      _LANG['zh'] = str(params.get('LanguageSetting') or '').startswith('zh')
-    except Exception:
-      pass
-  return _LANG['zh']
-
-
-def banner_text(kind, modifier, chinese):
-  modifier = (modifier or '').strip()
-  if kind == 'fork':
-    pair = ('靠左', 'Keep left') if 'left' in modifier else ('靠右', 'Keep right')
-    return pair[0] if chinese else pair[1]
-  if kind in _KIND_TEXT:
-    pair = _KIND_TEXT[kind]
-    return pair[0] if chinese else pair[1]
-  pair = _TURN_TEXT.get(modifier or 'straight', ('转向', 'Turn'))
-  return pair[0] if chinese else pair[1]
-
 
 
 def publish(pm, value):
@@ -230,7 +192,7 @@ def main():
               first = maneuvers[0]
               model_instruction = dict(maneuverDistance=first['distance'], maneuverType=first['type'],
                                        maneuverModifier=first['modifier'], allManeuvers=maneuvers, lanes=[],
-                                       maneuverPrimaryText=banner_text(first['type'], first['modifier'], ui_chinese(params)),
+                                       maneuverPrimaryText=banner_text(first['type'], first['modifier']),
                                        maneuverSecondaryText='',
                                        showFull=float(first['distance']) < 150.0,
                                        distanceRemaining=float(live.last_remaining_m),

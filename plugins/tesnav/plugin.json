@@ -1,13 +1,13 @@
 {
   "id": "tesnav",
-  "name": "TesNav Navigation",
-  "version": "0.6.0",
+  "name": "手机导航",
+  "version": "0.6.1",
   "api": 1,
   "use": "both",
   "category": "navigation",
   "entry": "plugin:TesNav",
   "author": "juyun86",
-  "description": "Phone destination and guidance over LAN UDP with asynchronous MineData route and map inputs.",
+  "description": "通过无线网络接收手机目的地和导航指引，获取路线与地图。",
   "priority": 100,
   "enable_param": "ExtTesNavEnabled",
   "claims": [
@@ -36,12 +36,12 @@
   "settings": [
     {
       "key": "ExtMineDataKey",
-      "label": "MineData route key",
+      "label": "路线服务密钥",
       "type": "secret"
     },
     {
       "key": "ExtTesNavSlowdown",
-      "label": "Navigation turn slowdown (experimental)"
+      "label": "导航转弯减速（试验）"
     }
   ],
   "params": {

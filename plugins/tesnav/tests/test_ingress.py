@@ -1,4 +1,4 @@
-"""Unit tests for TesNav's self-contained NavigationIngress, manifest compatibility, and ASCII UI strings."""
+"""Unit tests for TesNav's self-contained NavigationIngress, manifest compatibility, and Chinese UI strings."""
 import ast
 import socket
 import struct
@@ -92,7 +92,7 @@ def test_ownership_loss_closes_transport_and_https_url_validation():
   assert sock.closed
 
 
-def test_manifest_compatible_and_ui_ascii():
+def test_manifest_compatible_and_ui_chinese():
   from openpilot.tesla import manifest as mf
   root = Path(__file__).resolve().parents[1]
   parsed = mf.parse(root / 'plugin.json')
@@ -102,11 +102,12 @@ def test_manifest_compatible_and_ui_ascii():
   assert not mf.tile_problems(root / 'ui.py', parsed.use)
 
   tree = ast.parse((root / 'ui.py').read_text(encoding='utf-8'))
-  docs = {id(n.body[0].value) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef))
-          and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
-  non_ascii = [(n.lineno, n.value) for n in ast.walk(tree)
-               if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs and not n.value.isascii()]
-  assert non_ascii == []
+  labels = {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+  assert {'手机导航', '等待手机导航', '转向', '余', '分钟'} <= labels
+  assert not {'TesNav Navigation', 'Waiting for live phone navigation', 'Rem {}', '{} min'} & labels
+  from ..state import banner_text
+  assert banner_text('fork', 'slight right') == '向右行驶'
+  assert banner_text('turn', 'unknown') == '转向'
 
 
 def test_live_packet_and_model_input_adapter_roundtrip():

@@ -57,6 +57,27 @@ def clean(value):
   return ''.join(c for c in value if c.isprintable())[:256]
 
 
+DIRECTION_TEXT = {
+  'left': '左转', 'slight left': '微向左转', 'sharp left': '向左急转',
+  'right': '右转', 'slight right': '微向右转', 'sharp right': '向右急转',
+  'uturn': '调头', 'straight': '直行', 'merge': '并入车流',
+}
+
+
+def banner_text(kind, modifier):
+  modifier = (modifier or '').strip()
+  if kind == 'fork':
+    return '向左行驶' if 'left' in modifier else '向右行驶' if 'right' in modifier else '分道行驶'
+  return {'merge': '并入车流', 'roundabout': '进入环岛', 'arrive': '已到目的地',
+          'continue': '直行'}.get(kind, DIRECTION_TEXT.get(modifier, '转向'))
+
+
+_PHONE_TEXT = {
+  'exit_left': '从左侧驶出', 'exit_right': '从右侧驶出', 'ramp_left': '进入左侧匝道', 'ramp_right': '进入右侧匝道',
+  'merge_left': '向左并入', 'merge_right': '向右并入', 'u_turn_left': '向左调头', 'u_turn_right': '向右调头',
+}
+
+
 def instruction(value, wall_ms):
   if (value is None or not value.route_active or not value.route_matched or value.gps_weak
       or value.navigation_mode != 'realtime' or value.coordinate_system not in ('gcj02', 'wgs84')
@@ -84,7 +105,7 @@ def instruction(value, wall_ms):
       chosen = [name for bit, name in ((1, 'straight'), (2, 'left'), (4, 'right')) if lane.recommended_actions & bit]
       lanes.append({'directions': directions, 'active': active,
                     'activeDirection': chosen[0] if len(chosen) == 1 else 'none'})
-  return {'maneuverPrimaryText': clean(maneuver.replace('_', ' ')),
+  return {'maneuverPrimaryText': _PHONE_TEXT.get(maneuver, banner_text(kind, modifier)),
           'maneuverSecondaryText': clean(value.next_road or value.current_road),
           'maneuverDistance': value.maneuver_distance_m, 'maneuverType': kind, 'maneuverModifier': modifier,
           'lanes': lanes}

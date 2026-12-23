@@ -240,14 +240,14 @@
     },
     {
       "id": "nav_model",
-      "name": "Navigation Model (experimental)",
-      "version": "0.3.3",
+      "name": "\u5bfc\u822a\u6a21\u578b\uff08\u8bd5\u9a8c\u7248\uff09",
+      "version": "0.3.4",
       "api": 1,
       "category": "perception_model",
       "author": "juyun86",
-      "description": "Pinned eGPU navigation model with expiring atomic map/route input from TesNav.",
-      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/nav_model-0.3.3.tar.gz",
-      "sha256": "1941af5d1eef32f905e38341c429f12a346fd9f28c35cd358c0582a66962f9ff",
+      "description": "\u4f7f\u7528\u5916\u63a5\u56fe\u50cf\u5904\u7406\u5668\u8fd0\u884c\u5bfc\u822a\u6a21\u578b\uff0c\u624b\u673a\u5bfc\u822a\u63d0\u4f9b\u7684\u5730\u56fe\u548c\u8def\u7ebf\u8fc7\u671f\u540e\u81ea\u52a8\u5931\u6548\u3002",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/nav_model-0.3.4.tar.gz",
+      "sha256": "cfc4c1b6c49b24692ea1913ceb77ce0078e44033b8e3384bd463a69e7062bf90",
       "platform": {
         "machine": "aarch64",
         "python": "cpython-312"

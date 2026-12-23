@@ -1,13 +1,13 @@
 {
   "id": "nav_model",
-  "name": "Navigation Model (experimental)",
-  "version": "0.3.3",
+  "name": "导航模型（试验版）",
+  "version": "0.3.4",
   "api": 1,
   "use": "both",
   "category": "perception_model",
   "entry": "plugin:NavigationModel",
   "author": "juyun86",
-  "description": "Pinned eGPU navigation model with expiring atomic map/route input from TesNav.",
+  "description": "使用外接图像处理器运行导航模型，手机导航提供的地图和路线过期后自动失效。",
   "priority": 100,
   "enable_param": "ExtNavigationModel",
   "claims": [

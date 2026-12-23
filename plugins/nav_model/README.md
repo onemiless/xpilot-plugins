@@ -1,110 +1,37 @@
-# Navigation Model (experimental 0.3.3)
+# 导航模型（试验版 0.3.4）
 
-Owns the existing `role:perception.model` and manager process `nav_modeld`.
-No listener, new port, routing service or model-manager modification.
-Default off. Switching is parked-only and takes effect on the next process start.
+使用已有的 `role:perception.model` 和 `nav_modeld`，不增加监听、端口或路线服务，也不修改模型管理器。默认关闭，仅在停车时切换，下次进程启动生效。须安装并开启手机导航。
 
-Consumes TesNav `navigation.model.v1` packets through the existing pluginMsg
-broker. Missing, expired or unauthorized inputs become zero; route/validity
-changes reset navigation feature queues. Requires TesNav installed and enabled.
-Network/rendering never block inference.
+通过消息代理接收 `navigation.model.v1`。输入缺失、过期或未授权时置零。路线或有效性改变后重置导航特征队列。网络与渲染不阻塞推理。数据包包含无损的 256×256 地图、完整路线的 47 维向量、会话、修订号和原始定位时间。独立检查地图时效，限 500 ms。地图样式仅覆盖部分道路，桥梁、隧道和虚线规则与训练渲染器的等价性尚未确认。
 
-Packets contain a bounded lossless 256x256 map, complete-route 47-vector, session,
-revision and original fix time. The consumer checks 500 ms map age independently.
-This remains experimental: the reused frozen MineData style is a road-style
-subset, not proven equivalent to every training-renderer bridge/tunnel/dash rule.
+## 配套文件
 
-## Matched assets
+- 上游导航版本为 `afbf2e547e9319e2eb9f515e1e4330af63705cec`，运行库版本为 `d3f09c9bbd542fbfbe68c8569a1173550c408969`。
+- 原始模型摘要为 `1d18c42ea4cd95c8bffab4635844b78b8e2d4e25b9de44a9c5ac2e0961371a2e`。编译模型与两个相机变换文件由 `assets.py` 锁定，第三方文件逐项记录在 `runtime_files.json`。
 
-- Official openpilot nav branch: `afbf2e547e9319e2eb9f515e1e4330af63705cec`.
-- tinygrad: `d3f09c9bbd542fbfbe68c8569a1173550c408969`.
-- ONNX SHA256: `1d18c42ea4cd95c8bffab4635844b78b8e2d4e25b9de44a9c5ac2e0961371a2e`.
-- Compiled model and both camera warps are pinned in `assets.py`.
-- Third-party source files are individually pinned in `runtime_files.json`.
+商店包上限 20 MiB，约 815 MB 的模型须由开发者离线放到 `<INSTALL_DIR>/.data/nav_model`，至少预留 1 GB 持久存储。临时内存盘重启后会丢失。插件不下载或运行网络代码，不覆盖宿主模型和运行环境。只在受管子进程导入指定运行库，安装准备阶段检查全部文件，缺失或改变即拒绝启用。
 
-The 20 MiB store limit excludes the approximately 815 MB model. A developer must
-provision the matched assets offline in `<INSTALL_DIR>/.data/nav_model`; the plugin
-does not download or execute remotely fetched code. The fixed runtime is imported
-only in its managed child, never manager/UI. No host runtime/model is overwritten.
-`prepare_install` checks all assets before activation. Missing or changed assets
-reject preparation. Allow at least 1 GB additional persistent storage; temporary
-RAM-disk validation does not survive reboot and is not a persistent deployment.
-
-On the target ARM64/Python 3.12 environment:
+在目标 `ARM64/Python 3.12` 环境执行以下命令。
 
 ```sh
 python build_native.py --runtime /path/official-tinygrad.tar.gz \
   --model /path/official-nav-retargetable.pkl --warps /path/official-models
 ```
 
-To rebuild instead, pass `--compile-onnx /path/big_driving_supercombo.onnx` with the
-same runtime archive. Uses the pinned upstream compiler, `USB+AMD:LLVM`, 100 W
-configured cap, out-of-band storage, retargetable exports and three benchmark
-runs. Requires the device's Clang/LLVM and eGPU. A changed binary hash requires
-review and a new package version; the script never silently accepts different assets.
+重新编译时，同一运行库配合 `--compile-onnx /path/big_driving_supercombo.onnx` 使用。采用指定上游编译器、`USB+AMD:LLVM`、100 W 功耗上限、独立存储、可重定向导出和三轮基准测试。需要设备编译工具和外接显卡。二进制摘要变化须复审并发布新版本。
 
-## Runtime and failure behavior
+## 运行与故障恢复
 
-The loop preserves the host model message publication and SP lane-change helpers,
-including `modelDataV2SP`. Model inference failures exit the primary worker. The
-existing manager lifecycle stops it and starts a fresh local-stock worker, latched
-for the remainder of that run. Recovery has an output gap; the original stale-model
-and communication checks apply. No CAN sender or new engagement mechanism is provided.
+保留宿主模型消息及变道辅助，包括 `modelDataV2SP`。停止时结束状态线程并删除 `status.json`，卸载后保留数据目录供重装。升级时复核版本与摘要。无总线发送或新增接管机制。
 
-Stopping the manager process stops its status thread and removes status.json.
-Assets are explicit persistent cache: uninstall leaves `.data/nav_model` for
-reinstallation; they run no process. Upgrades must preserve/review the asset lock.
+停车设备验证需检查 25 帧合成循环输入、输出有限性、导航输入撤除和实际模型文件，不发布进程间消息。相机、持续 20 Hz、真实地图和道路运行须另外验证。
 
-`tests/device_smoke.py` checks 25 recurrent synthetic frames, finite parsed output,
-navigation input removal, and the real pinned artifact/runtime on parked hardware.
-It creates no IPC publisher. This does not establish camera, onroad, sustained
-20 Hz, real maps or driving qualification. Do not describe installation as such.
+0.2.2 在读完消息后取时间，避免误拒刚到达的数据，原始定位有效期不变。首次非有限输出时，将限量主机输入和原始输出保存在 `first-nonfinite`。先写 `failure.json`，完整快照保存后再写 `summary.json`。中断可重试，首份完整证据不覆盖。成功帧不采集。故障后不再读取显卡，以免阻塞恢复。未包含上轮显卡状态，证据可能不足以精确重现。
 
-0.2.2 samples envelope freshness after socket drain, preventing a concurrent
-new arrival from being rejected against an earlier clock. Original fix TTL remains unchanged.
+0.3.0 使用既有进程管理接口，在独立解释器内运行。接管前等待原进程退出，停用或结束行程时先完成有时限的关闭，保证同时只有一个模型发布者。
 
-The first nonfinite output saves bounded CPU-owned inputs and raw output locally
-in `first-nonfinite`. It never reads GPU state after a failed execution: those reads
-can stall and prevent fallback or evidence capture. `failure.json` records small
-input/finite-value metadata first; `summary.json` commits only after the larger
-snapshot exists. An interrupted snapshot can be retried, and the first complete
-capture remains unchanged. No capture runs on successful frames. Previous recurrent
-GPU state is not included, so this evidence alone may not permit exact recurrence replay.
+崩溃、首次输出等待超过 60 秒或连续 1 秒没有有效输出时，切换到本地原版模型。旧进程退出或经过 5 秒宽限期强制结束后，使用 `run_with_model_source(None)` 在新进程发布原来的四种消息。即使外接显卡在线，也不重新选择它。仅本地进程失败时重试本地进程，停用或行程结束可重置状态。无须修改车辆参数、端口或安全限制。
 
+恢复期间有输出空档，旧预测不会延长有效期，原有超时、禁止接管和退出检查继续生效。静止设备使用真实相机进行的历史故障测试中，进程退出后约 3.1 秒恢复，进程暂停并强制结束后约 9.2 秒恢复。这些样本不能作为最坏时限或道路验证结果。
 
-### 0.3.0 model ownership and fallback
-
-Uses existing `role_processes()` / `processes()` ManagerProcess APIs only.
-The manager-owned NativeProcess execs a fresh Python interpreter; pinned tinygrad
-never enters manager or the stock fallback. Before takeover it joins the supplied
-SP process objects. On disable/offroad it finishes its own bounded shutdown before
-SP can restart. There is exactly one model publisher at a time.
-
-A crash, 60-second first-output timeout, or one second without valid model output
-latches local fallback for the rest of this run. The existing host
-`run_with_model_source(None)` entry forces the installed local stock model even
-when the eGPU remains connected. It publishes all four original model messages.
-No onroad-cycle request, CarParams rewrite, new port, host API, or safety override
-is involved. Fallback runs in a fresh process after the old GPU owner is joined
-(or killed after the existing five-second stop grace). If the local runner fails,
-only the local runner is retried; the navigation/GPU runner stays latched off.
-Stopping the process at the trip boundary or disabling the plugin resets the latch.
-
-There is an output gap during failure recovery. Existing stale-model/no-entry and
-disengagement checks remain active; no previous prediction is kept valid. C3 static
-real-camera fault injection recovered in about 3.1 seconds after process death and
-9.2 seconds after SIGSTOP (including forced teardown). These are observed samples,
-not a worst-case bound or road qualification. Real CAN/GPS production and road
-validation remain separate.
-
-
-0.3.1 starts the installed package through the existing plugin loader and manager
-`launcher()` in the fresh interpreter. The dynamic `xpilot_ext` namespace must be
-registered before importing the worker; direct `python -m xpilot_ext...` is not a
-valid store-package entry. No new host interface is used.
-
-0.3.2 prevents post-failure GPU reads from blocking the existing nonfinite-output
-guard, retries incomplete evidence writes, and exits a failed worker after logging
-and readiness cleanup without running GPU USB finalizers. The numerical origin of the earlier
-production NaN remains unconfirmed; capture reliability and automatic local fallback
-are separate claims from a numerical root-cause fix.
+0.3.1 在新解释器中通过插件加载器和 `launcher()` 启动，先注册动态命名空间 `xpilot_ext`。0.3.2 避免故障后读取显卡，允许重试不完整证据，记录日志并清理就绪状态后退出，不运行显卡连接清理程序。此前非有限数值的根因仍未确认。

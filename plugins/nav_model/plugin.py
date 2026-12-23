@@ -13,7 +13,7 @@ class NavigationModel(Plugin):
         from .fallback import supported
 
         if not supported():
-            raise RuntimeError("Host local-stock fallback entry is required")
+            raise RuntimeError("宿主需支持切换到本地原有模型")
         from .assets import verify
 
         verify()

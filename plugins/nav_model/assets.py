@@ -33,18 +33,18 @@ def verify():
   for relative, sha in expected.items():
     path = root / relative
     if path.is_symlink() or not path.is_file() or digest(path) != sha:
-      raise ValueError(f'nav_model asset missing or changed: {relative}')
+      raise ValueError(f'导航模型文件缺失或已更改：{relative}')
   # Extra importable source must not shadow a reviewed runtime module.
   engine = root / 'runtime' / 'tinygrad_repo'
   for path in engine.rglob('*.py'):
     if path.relative_to(root).as_posix() not in expected:
-      raise ValueError('unexpected runtime source')
+      raise ValueError('运行目录中有未知代码')
   return root
 
 
 def activate_runtime():
   if any(name == 'tinygrad' or name.startswith('tinygrad.') for name in sys.modules):
-    raise RuntimeError('pinned runtime requires a fresh process')
+    raise RuntimeError('请在新进程中加载指定版本')
   root = directory() / 'runtime'
   sys.path[:0] = [str(root), str(root / 'tinygrad_repo')]
   os.environ.update(DEV='USB+AMD:LLVM', GMMU='0', AM_POWER_LIMIT='100')

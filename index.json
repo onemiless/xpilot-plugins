@@ -34,15 +34,33 @@
       ]
     },
     {
+      "id": "ars408",
+      "name": "ARS408 Radar Receiver",
+      "version": "0.3.0",
+      "api": 1,
+      "category": "data_source",
+      "author": "juyun86",
+      "description": "Independent ARS408 targets, tracking and diagnostics with calibrated vehicle motion input at 20 Hz.",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/ars408-0.3.0.tar.gz",
+      "sha256": "45807999c95f3469dbbbf99e7dff4f120235c8ea181c4df5778e64d017b7ad19",
+      "platform": null,
+      "default": false,
+      "claims": [
+        "source:radar",
+        "can.tx:0x300:1",
+        "can.tx:0x301:1"
+      ]
+    },
+    {
       "id": "auto_speed",
       "name": "Auto Speed Limit",
-      "version": "1.2.0",
+      "version": "1.4.0",
       "api": 1,
       "category": "longitudinal_planning",
       "author": "xpilot",
       "description": "Sets cruise speed to the car's speed limit plus an offset. Needs openpilot longitudinal and the vehicle bus.",
-      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/auto_speed-1.2.0.tar.gz",
-      "sha256": "a334acf4abe1c756ba24556c8c47b292644c931a2e2e28a6b0f3afff782f3450",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/auto_speed-1.4.0.tar.gz",
+      "sha256": "831146b2f1295cd1a9823490ed5bb348060ff0bc82f2f466579e56180261df3f",
       "platform": null,
       "default": false,
       "claims": [
@@ -171,13 +189,13 @@
     {
       "id": "lean_mici",
       "name": "lean mici phone inference",
-      "version": "0.8.13",
+      "version": "0.8.14",
       "api": 1,
       "category": "perception_model",
       "author": "xpilot",
       "description": "BGM1 v4 Walnut V3 phone inference with physical sanity checks and local fallback. Uses the system phone selection (dev-sp-npu liveness wait and cross-fade).",
-      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/lean_mici-0.8.13.tar.gz",
-      "sha256": "91f437cde75b2123b97433a996e3a1abdc67a45fad382a27bf26de0390505aa6",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/lean_mici-0.8.14.tar.gz",
+      "sha256": "aee10108ea7675c5c4938b62678faf3e8af54d38b454792b7f63adaf7850725d",
       "platform": {
         "machine": "aarch64",
         "python": "cpython-312"
@@ -218,6 +236,27 @@
       "default": false,
       "claims": [
         "can.tx:0x249:1"
+      ]
+    },
+    {
+      "id": "nav_model",
+      "name": "Navigation Model (experimental)",
+      "version": "0.3.3",
+      "api": 1,
+      "category": "perception_model",
+      "author": "juyun86",
+      "description": "Pinned eGPU navigation model with expiring atomic map/route input from TesNav.",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/nav_model-0.3.3.tar.gz",
+      "sha256": "1941af5d1eef32f905e38341c429f12a346fd9f28c35cd358c0582a66962f9ff",
+      "platform": {
+        "machine": "aarch64",
+        "python": "cpython-312"
+      },
+      "default": false,
+      "claims": [
+        "role:perception.model",
+        "process:nav_modeld",
+        "msg:nav_model.blinker.v1"
       ]
     },
     {
@@ -347,6 +386,26 @@
       "claims": [
         "can.tx:0x3FD:1",
         "msg:tlssc.state"
+      ]
+    },
+    {
+      "id": "tesnav",
+      "name": "TesNav Navigation",
+      "version": "0.6.0",
+      "api": 1,
+      "category": "navigation",
+      "author": "juyun86",
+      "description": "Phone destination and guidance over LAN UDP with asynchronous MineData route and map inputs.",
+      "url": "https://raw.githubusercontent.com/onemiless/xpilot-plugins/main/dist/tesnav-0.6.0.tar.gz",
+      "sha256": "cd410e7620efa05d16f959a1ff7e8a566b88ce22eb2a16b77f7d23f5b9352300",
+      "platform": null,
+      "default": false,
+      "claims": [
+        "source:navigation",
+        "process:tesnavd",
+        "long.target",
+        "msg:navigation.model.v1",
+        "msg:navigation.vehicle.v1"
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "id": "auto_speed",
   "name": "Auto Speed Limit",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "api": 1,
   "use": "onroad",
   "category": "longitudinal_planning",
@@ -148,6 +148,18 @@
           "field_mask": 1,
           "values": [
             1
+          ]
+        },
+        {
+          "field_mask": 1,
+          "values": [
+            5
+          ]
+        },
+        {
+          "field_mask": 1,
+          "values": [
+            59
           ]
         },
         {

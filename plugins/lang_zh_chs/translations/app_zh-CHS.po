@@ -633,7 +633,7 @@ msgstr "系统无响应"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "TAKE CONTROL IMMEDIATELY"
-msgstr "请立即接管控制"
+msgstr "请立即接管"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "TEMP"
@@ -697,7 +697,7 @@ msgstr "查看"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "Waiting to start"
-msgstr "等待开始"
+msgstr "等待启动"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Welcome to sunnypilot"
@@ -876,7 +876,7 @@ msgstr "✓ 已订阅"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "🔥 Firehose Mode 🔥"
-msgstr "🔥 全量上传模式 🔥"
+msgstr "全量上传模式"
 
 #: openpilot/tesla/ui/pages/terms.py:26
 msgid ""
@@ -1444,7 +1444,7 @@ msgstr "条款与条件"
 
 #: openpilot/tesla/ui/slots/settings.py:75
 msgid "Tesla"
-msgstr "Tesla"
+msgstr "特斯拉"
 
 #: openpilot/tesla/ui/pages/toggles.py:40
 msgid "Tile color"
@@ -2031,7 +2031,7 @@ msgid "Port"
 msgstr "端口"
 
 msgid "Port of sunnypilot Blendful (#2073, alpha): nudges the model's path toward the lane center when the lane lines are clear, and backs off when lines fade, the model goes around something, or during a lane change or turn. The correction builds at most 0.5 m/s^2 per second; the host caps it at 0.5 m/s^2 and SP's curvature limits still apply. Works with laneless models, not with lateral controller plugins that ignore the desired curvature. While engaged, a cyan line on the road shows the lane center Blendful steers toward; it fades as Blendful's trust in the lines drops (needs a host with RoadOverlay)."
-msgstr "移植自 sunnypilot Blendful 测试版：车道线清晰时向车道中心微调模型路径；车道线不清、绕行、变道或转弯时减弱修正。修正每秒最多增加 0.5 m/s²，宿主限制为 0.5 m/s²，SP 曲率限制仍生效。支持无车道线模型，不支持忽略目标曲率的横向控制插件。辅助驾驶启用时，路面青色线显示目标车道中心并随信任度下降淡出；需要 RoadOverlay 宿主接口。"
+msgstr "移植自 sunnypilot Blendful 测试版：车道线清晰时向车道中心微调模型路径；车道线不清、绕行、变道或转弯时减弱修正。修正每秒最多增加 0.5 m/s^2，宿主限制为 0.5 m/s^2，SP 曲率限制仍生效。支持无车道线模型，不支持忽略目标曲率的横向控制插件。辅助驾驶启用时，路面青色线显示目标车道中心并随信任度下降淡出；需要 RoadOverlay 宿主接口。"
 
 msgid "Replaces SP's longitudinal plan, including lead following, with the TN-NoDEC planner (legacy cruise-obstacle MPC and TN acceleration controller). Prebuilt acados solvers: installs only on the platform it was built for. TN's stopping policy in controlsd is not included."
 msgstr "用 TN-NoDEC 规划器替换 SP 纵向规划及跟车，包含传统巡航障碍物 MPC 与 TN 加速度控制器。预编译 acados 求解器仅支持对应构建平台；未包含 controlsd 中的 TN 停车策略。"
@@ -2146,3 +2146,1206 @@ msgstr "无线网络"
 
 msgid "简体中文语言包 / Simplified Chinese"
 msgstr "简体中文语言包"
+
+msgid "%"
+msgstr "%"
+
+msgid "%1"
+msgstr "%1"
+
+msgid "+"
+msgstr "+"
+
+msgid "-"
+msgstr "-"
+
+msgid "1. sunnypilot is a driver assistance system.\n2. You must pay attention at all times.\n3. You must be ready to take over at any time.\n4. You are fully responsible for driving the car."
+msgstr "1. sunnypilot 是驾驶辅助系统。\n2. 请始终集中注意力。\n3. 请随时准备接管车辆。\n4. 您对驾驶车辆负全部责任。"
+
+msgid "<b>Unsupported branch detected</b> - The current version of <b><u>%1</u></b> branch is no longer supported on the comma three. Please go to <b>[Device > Software]</b> and install a supported branch with <b><u>-tici</u></b> in the branch name for the comma three."
+msgstr "<b>检测到不受支持的分支</b>。当前 <b><u>%1</u></b> 分支版本已不再支持 comma three。请前往<b>【设备 > 软件】</b>，安装名称包含 <b><u>-tici</u></b> 且支持 comma three 的分支。"
+
+msgid "AEB: Risk of Collision"
+msgstr "自动紧急制动：有碰撞风险"
+
+msgid "ARS408 Radar Receiver"
+msgstr "ARS408 雷达接收器"
+
+msgid "Abnormal tire stiffness"
+msgstr "轮胎刚度异常"
+
+msgid "Active sine {}Hz {}s"
+msgstr "正弦测试 {} Hz，剩余 {} 秒"
+
+msgid "Active {}m/s^2 {}s"
+msgstr "测试中 {} m/s^2，剩余 {} 秒"
+
+msgid "Adaptive Cruise Disabled"
+msgstr "自适应巡航已关闭"
+
+msgid "Adjusting to {} speed limit"
+msgstr "正调至限速 {}"
+
+msgid "Always keep hands on wheel and eyes on road"
+msgstr "请始终手握方向盘，目视前方"
+
+msgid "Angle offset too high (Offset: {}°)"
+msgstr "转向角偏差过大（{}°）"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "Arrive at destination"
+msgstr "到达目的地"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Auto adjusting to last speed limit"
+msgstr "正自动调至上次限速"
+
+msgid "Auto adjusting to speed limit"
+msgstr "正自动调至当前限速"
+
+msgid "Automatic Lane Centering is OFF"
+msgstr "自动车道居中已关闭"
+
+msgid "BGM1 v4 Walnut V3 phone inference with physical sanity checks and local fallback. Uses the system phone selection (dev-sp-npu liveness wait and cross-fade)."
+msgstr "在手机上运行 BGM1 v4 Walnut V3 推理，检查结果是否符合物理规律，异常时回退到本机。沿用系统选择的手机及 dev-sp-npu 的在线等待和平滑切换机制。"
+
+msgid "BRAKE!"
+msgstr "刹车！"
+
+msgid "Be ready to take over at any time"
+msgstr "请随时准备接管"
+
+msgid "Big Model Failed"
+msgstr "大模型启动失败"
+
+msgid "Big Model Failed "
+msgstr "大模型启动失败"
+
+msgid "Big Model Loading"
+msgstr "正在加载大模型"
+
+msgid "Big Model Ready"
+msgstr "大模型已就绪"
+
+msgid "Blends the lane center into the model's path. Custom (tinygrad) models only."
+msgstr "将车道中心线融入模型规划的路径。仅适用于自定义模型（tinygrad）。"
+
+msgid "Bookmark Saved"
+msgstr "已保存书签"
+
+msgid "Brake Hold Active"
+msgstr "自动驻车已开启"
+
+msgid "CAN Bus Disconnected"
+msgstr "CAN 总线断开"
+
+msgid "CAN Bus Disconnected: Check Connections"
+msgstr "CAN 总线断开，请检查连接"
+
+msgid "CAN Bus Disconnected: Likely Faulty Cable"
+msgstr "CAN 总线断开，线缆可能故障"
+
+msgid "Calibrating"
+msgstr "正在校准"
+
+msgid "Calibrating: {}%"
+msgstr "正在校准\n{}%"
+
+msgid "Calibration Incomplete"
+msgstr "校准未完成"
+
+msgid "Calibration Invalid"
+msgstr "校准无效"
+
+msgid "Calibration Invalid: Remount Device & Recalibrate"
+msgstr "校准无效，请重新安装并校准"
+
+msgid "Calibration in Progress"
+msgstr "正在校准"
+
+msgid "Camera Frame Rate Low"
+msgstr "摄像头帧率过低"
+
+msgid "Camera Frame Rate Low: Reboot Your Device"
+msgstr "摄像头帧率过低，请重启设备"
+
+msgid "Camera Malfunction"
+msgstr "摄像头故障"
+
+msgid "Camera Malfunction: Reboot Your Device"
+msgstr "摄像头故障，请重启设备"
+
+msgid "Cancel Pressed"
+msgstr "已按下取消键"
+
+msgid "Car Detected in Blindspot"
+msgstr "盲区检测到车辆"
+
+msgid "Car Not Ready"
+msgstr "车辆尚未就绪"
+
+msgid "Car Unrecognized"
+msgstr "未识别车辆"
+
+msgid "Car in Blindspot"
+msgstr "盲区有车"
+
+msgid "Changing Lanes"
+msgstr "正在变道"
+
+msgid "Check tires, pressure, or alignment (Factor: {})"
+msgstr "请检查轮胎、胎压或四轮定位（系数 {}）"
+
+msgid "Chestnut GPU unavailable. Check the GPU is securely seated, then restart the car."
+msgstr "Chestnut 显卡不可用。请检查显卡是否插紧，然后重启车辆。"
+
+msgid "Chestnut USB link is slow. Check the USB cable. The current speed is %1."
+msgstr "Chestnut USB 连接速度过低。请检查 USB 线缆。当前速率为 %1。"
+
+msgid "Chestnut detected! Switch to the %1 branch to use chestnut-class models."
+msgstr "检测到 Chestnut！请切换到 %1 分支以使用 Chestnut 系列模型。"
+
+msgid "Chestnut model error. Restart the car to retry."
+msgstr "Chestnut 模型异常。请重启车辆后重试。"
+
+msgid "Chestnut not detected. Check USB and 12V connections, then restart the car."
+msgstr "未检测到 Chestnut。请检查 USB 和 12V 电源连接，然后重启车辆。"
+
+msgid "Chestnut overheated. Ensure good airflow."
+msgstr "Chestnut 过热。请保持通风良好。"
+
+msgid "Chestnut power disconnected. Check the 12V connection, then restart the car."
+msgstr "Chestnut 供电已断开。请检查 12V 电源连接，然后重启车辆。"
+
+msgid "Chestnut power lost. Check the 12V connection, then restart the car."
+msgstr "Chestnut 供电中断。请检查 12V 电源连接，然后重启车辆。"
+
+msgid "Chestnut power restored. Restart the car to retry."
+msgstr "Chestnut 供电已恢复。请重启车辆后重试。"
+
+msgid "Chestnut update failed. Check the USB cable."
+msgstr "Chestnut 更新失败。请检查 USB 线缆。"
+
+msgid "Communication Issue Between Processes"
+msgstr "进程间通信异常"
+
+msgid "Complete"
+msgstr "完成"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Confirm Lane Change"
+msgstr "请确认变道"
+
+msgid "Connect to internet to check for updates. sunnypilot won't automatically start until it connects to internet to check for updates."
+msgstr "请联网检查更新。完成联网检查前，sunnypilot 不会自动启动。"
+
+msgid "Contact comma.ai/support"
+msgstr "请联系 comma.ai/support"
+
+msgid "Continue"
+msgstr "继续行驶"
+
+msgid "Controls Mismatch"
+msgstr "控制状态不一致"
+
+msgid "Controls Mismatch: Lateral"
+msgstr "横向控制状态不一致"
+
+msgid "Cruise Fault: Restart the Car"
+msgstr "巡航故障，请重启车辆"
+
+msgid "Cruise Fault: Restart the car to engage"
+msgstr "巡航故障，重启车辆后再启用"
+
+msgid "Cruise Is Off"
+msgstr "巡航已关闭"
+
+msgid "DISENGAGE IMMEDIATELY"
+msgstr "请立即退出辅助驾驶"
+
+msgid "Dashcam Mode"
+msgstr "行车记录模式"
+
+msgid "Dashcam mode"
+msgstr "行车记录模式"
+
+msgid "Dashcam mode for unsupported car"
+msgstr "车型不受支持，仅可行车记录"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Default driving model: selects SP's model manager (download, select, cache) and modeld runners through role_processes. Always on; runs only while it owns role:perception.model."
+msgstr "默认驾驶模型。通过 role_processes 使用 SP 模型管理器（下载、选择和缓存）及 modeld 运行程序。始终开启，仅在持有 role:perception.model 时运行。"
+
+msgid "Destination"
+msgstr "到达目的地"
+
+msgid "Destination left"
+msgstr "目的地在左侧"
+
+msgid "Destination right"
+msgstr "目的地在右侧"
+
+msgid "Device Remount Detected: Recalibrating"
+msgstr "检测到设备移位，正在重新校准"
+
+msgid "Device temperature too high. System cooling down before starting. Current internal component temperature: %1"
+msgstr "设备温度过高。系统将在降温后启动。当前内部元件温度为 %1。"
+
+msgid "Do you want to share video data for training?\nSharing your data with comma helps improve openpilot and sunnypilot for everyone."
+msgstr "是否愿意分享视频数据用于训练？\n与 comma 分享数据有助于改进 openpilot 和 sunnypilot。"
+
+msgid "Door Open"
+msgstr "车门未关"
+
+msgid "Drive Above {}"
+msgstr "请以高于 {} 的车速行驶"
+
+msgid "Drive above {} to engage"
+msgstr "车速超过 {} 后可启用"
+
+msgid "Drive to Calibrate"
+msgstr "请行驶以完成校准"
+
+msgid "Driver Distracted"
+msgstr "驾驶员分心"
+
+msgid "Driver Unresponsive"
+msgstr "驾驶员无响应"
+
+msgid "Driving Model Lagging"
+msgstr "驾驶模型运行滞后"
+
+msgid "Eco"
+msgstr "节能"
+
+msgid "Electronic Stability Control Active"
+msgstr "车身稳定系统已介入"
+
+msgid "Electronic Stability Control Disabled"
+msgstr "车身稳定系统已关闭"
+
+msgid "Emergency Braking: Risk of Collision"
+msgstr "紧急制动：有碰撞风险"
+
+msgid "Enable Adaptive Cruise to Engage"
+msgstr "请先开启自适应巡航"
+
+msgid "Ensure road ahead is clear"
+msgstr "请确保前方道路畅通"
+
+msgid "Ensure the software is correctly installed. Uninstall and re-install if this error persists."
+msgstr "请确保软件安装正确。若问题持续，请卸载后重新安装。"
+
+msgid "Enter roundabout"
+msgstr "进入环岛"
+
+msgid "Excessive %1 actuation detected on your last drive. Please visit https://community.sunnypilot.ai/ and share your device's Dongle ID for troubleshooting."
+msgstr "上次行程检测到%1控制输出过大。请访问 https://community.sunnypilot.ai/ 并提供设备的 Dongle ID 以便排查。"
+
+msgid "Excessive Actuation"
+msgstr "控制输出过大"
+
+msgid "Exit left"
+msgstr "从左侧驶出"
+
+msgid "Exit right"
+msgstr "从右侧驶出"
+
+msgid "Exit roundabout"
+msgstr "驶出环岛"
+
+msgid "Failed to register with comma.ai backend. It will not connect or upload to comma.ai servers, and receives no support from comma.ai. If this is a device purchased at comma.ai/shop, open a ticket at https://comma.ai/support."
+msgstr "无法在 comma.ai 后台注册。设备将无法连接到 comma.ai 服务器或上传数据，也无法获得官方支持。若购自 comma.ai/shop，请前往 https://comma.ai/support 提交工单。"
+
+msgid "Fan Malfunction"
+msgstr "风扇故障"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
+msgstr "请完成设置。将设备与 comma connect 配对，即可查看近期行程和已收藏的路线。"
+
+msgid "Following Distance: {}"
+msgstr "跟车距离：{}"
+
+msgid "Four-finger owner toggle"
+msgstr "四指切换控制权"
+
+msgid "Fri"
+msgstr "周五"
+
+msgid "Front corner close"
+msgstr "前角距离过近"
+
+msgid "Gas: {}%, Steer: {}%"
+msgstr "油门 {}%，转向 {}%"
+
+msgid "Gear not D"
+msgstr "未挂入 D 挡"
+
+msgid "Harness Relay Malfunction"
+msgstr "线束继电器故障"
+
+msgid "IP"
+msgstr "IP 地址"
+
+msgid "Immediately connect to the internet to check for updates. If you do not connect to the internet, sunnypilot won't engage in %1"
+msgstr "请立即联网检查更新。如未联网，%1后将无法启用 sunnypilot。"
+
+msgid "Independent ARS408 targets, tracking and diagnostics with calibrated vehicle motion input at 20 Hz."
+msgstr "独立接收、跟踪和诊断 ARS408 目标，以 20 Hz 读取校准后的车辆运动数据。"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "Invalid LKAS setting"
+msgstr "车道保持设置无效"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Joystick Mode"
+msgstr "摇杆模式"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Keep"
+msgstr "保持方向"
+
+msgid "Keep left"
+msgstr "靠左行驶"
+
+msgid "Keep right"
+msgstr "靠右行驶"
+
+msgid "Keep straight"
+msgstr "保持直行"
+
+msgid "Keeps SP's events through the shared host floor. Always on; another owner of role:safety.fallback replaces its event policy."
+msgstr "通过宿主共用的安全机制保留 SP 事件。始终开启，其他插件取得 role:safety.fallback 后将替代其事件策略。"
+
+msgid "LKAS Fault: Restart the Car"
+msgstr "车道保持故障，请重启车辆"
+
+msgid "LKAS Fault: Restart the car to engage"
+msgstr "车道保持故障，重启车辆后再启用"
+
+msgid "Lane Change Unavailable: Road Edge"
+msgstr "检测到路沿，无法变道"
+
+msgid "Lane Departure Detected"
+msgstr "检测到偏离车道"
+
+msgid "Launch hold and low-speed deceleration"
+msgstr "起步保持与低速减速"
+
+msgid "Local fallback"
+msgstr "已回退到本机"
+
+msgid "Local openpilot 1.0 small model. Requires a verified device build. Keeps SP planning and your saved SP model. Switch while parked and restart. Offline testing only."
+msgstr "本机运行 openpilot 1.0 小模型。需要通过验证的设备构建版本。保留 SP 规划及已保存的 SP 模型。请停车后切换并重启。仅供离线测试。"
+
+msgid "Local ready"
+msgstr "本机已就绪"
+
+msgid "Low Communication Rate Between Processes"
+msgstr "进程间通信频率过低"
+
+msgid "Low Memory"
+msgstr "内存不足"
+
+msgid "Low Memory: Reboot Your Device"
+msgstr "内存不足，请重启设备"
+
+msgid "Low-speed proximity alerts"
+msgstr "低速接近障碍物提醒"
+
+msgid "Make sure the device can see your face.\nRemount if your face is blocked, or driver monitoring has difficulty tracking your face."
+msgstr "请确保设备能拍到您的面部。\n如果面部被遮挡或驾驶员监控系统难以跟踪面部，请重新安装设备。"
+
+msgid "Maneuver Active: {} m/s^2"
+msgstr "测试中：{} m/s^2"
+
+msgid "Maneuver {}"
+msgstr "导航动作 {}"
+
+msgid "Maneuvers Finished"
+msgstr "测试结束"
+
+msgid "Manual Speed Control Required"
+msgstr "请手动控制车速"
+
+msgid "Manual Steering Required"
+msgstr "请手动转向"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Maximum {} characters"
+msgstr "最多输入 {} 个字符"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Merge"
+msgstr "汇入车流"
+
+msgid "Merge left"
+msgstr "向左并入"
+
+msgid "Merge right"
+msgstr "向右并入"
+
+msgid "MineData route key"
+msgstr "MineData 路线密钥"
+
+msgid "Model uncertain at this speed"
+msgstr "当前车速下模型判断不确定"
+
+msgid "Mon"
+msgstr "周一"
+
+msgid "Narrow-road corner steering bias"
+msgstr "窄路转角转向微调"
+
+msgid "Navigation Model (experimental)"
+msgstr "导航模型（试验）"
+
+msgid "Navigation turn signal"
+msgstr "导航自动打转向灯"
+
+msgid "Navigation turn slowdown (experimental)"
+msgstr "导航转弯减速（试验）"
+
+msgid "Next, we'll check if the device can detect the driver properly.\nsunnypilot uses the cabin camera to check if the driver is distracted.\nIf it does not have a clear view of the driver, unplug and remount before continuing."
+msgstr "接下来将检查设备能否正确识别驾驶员。\nsunnypilot 通过车内摄像头判断驾驶员是否分心。\n若无法清楚拍到驾驶员，请先断开电源并重新安装设备。"
+
+msgid "Normal"
+msgstr "标准"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Obstacle ahead"
+msgstr "前方有障碍物"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Off by default. Powers off after the parked Tesla is silent for 2 minutes, or 15 minutes after ignition turns off. Comes back on only if the car restores 12V; otherwise press the power button."
+msgstr "默认关闭。停车后特斯拉总线静默 2 分钟，或熄火满 15 分钟后关机。车辆恢复 12V 供电后才会自动开机，否则请按电源键。"
+
+msgid "OpenStreetMap database is out of date. New maps must be downloaded if you wish to continue using OpenStreetMap data for Enhanced Speed Control and road name display.\n\n%1"
+msgstr "OpenStreetMap 数据库已过期。如需继续使用基于该数据的增强车速控制和道路名称显示，请下载新地图。\n\n%1"
+
+msgid "Out of Storage"
+msgstr "存储空间已满"
+
+msgid "Parking Brake Engaged"
+msgstr "驻车制动已开启"
+
+msgid "Pay Attention"
+msgstr "请集中注意力"
+
+msgid "Pay Attention to Engage"
+msgstr "请集中注意力后再启用"
+
+msgid "Pedal Pressed"
+msgstr "已踩下踏板"
+
+msgid "Phone active"
+msgstr "手机运行中"
+
+msgid "Phone destination and guidance over LAN UDP with asynchronous MineData route and map inputs."
+msgstr "通过局域网 UDP 接收手机目的地和导航指引，异步读取 MineData 路线和地图。"
+
+msgid "Phone location unavailable"
+msgstr "手机定位不可用"
+
+msgid "Phone warming"
+msgstr "手机预热中"
+
+msgid "Pinned eGPU navigation model with expiring atomic map/route input from TesNav."
+msgstr "使用固定版本的外接显卡导航模型。同步读取 TesNav 地图和路线，过期数据自动失效。"
+
+msgid "Poor visibility detected for driver monitoring. Ensure the device has a clear view of the driver. This can be checked in the device settings. Extreme lighting conditions and/or unconventional mounting positions may also trigger this alert."
+msgstr "驾驶员监控视野不佳。请在设备设置中检查摄像头能否清楚拍到驾驶员。极端光照或非常规安装位置也可能触发此提醒。"
+
+msgid "Port of sunnypilot predictive accel boost (#2089): while engaged with openpilot longitudinal, adds up to 0.4/0.25/0.1 m/s^2 (aggressive/standard/relaxed) to the model's acceleration when the model predicts a gas press and no brake press, building at 0.2 m/s^3. No boost when the model wants to stop, in curves (fades out 1.5-2.5 m/s^2 lateral) or below 1 m/s. The planner still takes the lowest of lead following, cruise and model, so it never passes a lead car or the set speed. Replaces openpilot's gas-override boost while on. On by default, as upstream."
+msgstr "移植自 sunnypilot 的预测加速增强功能（#2089）。由 openpilot 控制纵向时，若模型预测驾驶员将踩油门且不踩刹车，按激进、标准、舒缓三种模式分别最多增加 0.4、0.25、0.1 m/s^2 的加速度，增速为 0.2 m/s^3。模型准备停车、车速低于 1 m/s 或转弯时不增强（横向加速度在 1.5 至 2.5 m/s^2 之间逐渐减弱）。规划仍取跟车、巡航和模型三者的最低值，不超过前车或设定车速。开启后替代 openpilot 的油门干预增强功能。与上游一样默认开启。"
+
+msgid "Posenet Speed Invalid"
+msgstr "视觉估算车速无效"
+
+msgid "Predictive Accel Boost"
+msgstr "预测加速增强"
+
+msgid "Press + to confirm speed limit"
+msgstr "按 + 确认限速"
+
+msgid "Press - to confirm speed limit"
+msgstr "按 - 确认限速"
+
+msgid "Press Resume"
+msgstr "请按恢复键"
+
+msgid "Press Resume to Exit Brake Hold"
+msgstr "按恢复键解除自动驻车"
+
+msgid "Press Resume to Exit Standstill"
+msgstr "按恢复键继续行驶"
+
+msgid "Press Set to Engage"
+msgstr "按设定键启用"
+
+msgid "Printable ASCII only"
+msgstr "仅允许可打印的 ASCII 字符"
+
+msgid "Process Not Running"
+msgstr "进程未运行"
+
+msgid "Radar Error: Restart the Car"
+msgstr "雷达故障，请重启车辆"
+
+msgid "Radar Temporarily Unavailable"
+msgstr "雷达暂时不可用"
+
+msgid "Radar mounted upside down"
+msgstr "雷达上下翻转安装"
+
+msgid "Ramp left"
+msgstr "向左上匝道"
+
+msgid "Ramp right"
+msgstr "向右上匝道"
+
+msgid "Ramp straight"
+msgstr "直行上匝道"
+
+msgid "Reboot your Device"
+msgstr "请重启设备"
+
+msgid "Recalibrating"
+msgstr "正在重新校准"
+
+msgid "Recalibrating: {}%"
+msgstr "正在重新校准\n{}%"
+
+msgid "Release Brake to Engage"
+msgstr "松开刹车后启用"
+
+msgid "Rem {}"
+msgstr "剩余 {}"
+
+msgid "Remount Detected: Recalibrating"
+msgstr "检测到移位，正在重新校准"
+
+msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
+msgstr "请重新安装设备（俯仰 {}°，偏航 {}°）"
+
+msgid "Restart the car to retry,\nsmall model is still available"
+msgstr "重试请重启车辆，\n仍可使用小模型"
+
+msgid "Resume Driving Manually"
+msgstr "请手动恢复行驶"
+
+msgid "Reverse"
+msgstr "倒车"
+
+msgid "Reverse\nGear"
+msgstr "倒车\n挡"
+
+msgid "Reverse Gear"
+msgstr "倒车挡"
+
+msgid "Reverse front order after parked calibration"
+msgstr "停车校准后反转前排探头顺序"
+
+msgid "Risk of Collision"
+msgstr "有碰撞风险"
+
+msgid "Roundabout"
+msgstr "进入环岛"
+
+msgid "SP Engagement"
+msgstr "SP 接管控制"
+
+msgid "SP Model Manager"
+msgstr "SP 模型管理器"
+
+msgid "SP Safety Fallback"
+msgstr "SP 安全回退"
+
+msgid "SP's own ordinary state machine and MADS through the shared host guards. Always on; another owner of role:engagement.state replaces it."
+msgstr "通过宿主共用的保护机制运行 SP 原有状态机和 MADS。始终开启，其他插件取得 role:engagement.state 后将替代它。"
+
+msgid "Sat"
+msgstr "周六"
+
+msgid "Scarab (openpilot 1.0)"
+msgstr "Scarab 小模型（openpilot 1.0）"
+
+msgid "Seatbelt Unlatched"
+msgstr "安全带未系"
+
+msgid "Security Key Not Available"
+msgstr "安全密钥不可用"
+
+msgid "Selfdrive Process Lagging: Reboot Your Device"
+msgstr "辅助驾驶进程滞后，请重启设备"
+
+msgid "Sensor Data Invalid"
+msgstr "传感器数据无效"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Set speed changed"
+msgstr "设定车速已更改"
+
+msgid "Set speed to {} mph"
+msgstr "请设定车速为 {} mph"
+
+msgid "Setting up to {} mph"
+msgstr "正调至 {} mph"
+
+msgid "Sharp left"
+msgstr "向左急转"
+
+msgid "Sharp right"
+msgstr "向右急转"
+
+msgid "Shut down when Tesla sleeps"
+msgstr "特斯拉休眠时关机"
+
+msgid "Slight left"
+msgstr "稍向左转"
+
+msgid "Slight right"
+msgstr "稍向右转"
+
+msgid "Slow down to engage"
+msgstr "请减速后启用"
+
+msgid "Smart/Adaptive Cruise Control: OFF"
+msgstr "智能或自适应巡航已关闭"
+
+msgid "Speed Error: {} m/s"
+msgstr "车速误差：{} m/s"
+
+msgid "Speed Limit Assist: set to {} to engage"
+msgstr "限速辅助：请设为 {} 以启用"
+
+msgid "Speed Too High"
+msgstr "车速过高"
+
+msgid "Speed too low"
+msgstr "车速过低"
+
+msgid "Sport"
+msgstr "运动"
+
+msgid "Start"
+msgstr "出发"
+
+msgid "Start left"
+msgstr "向左出发"
+
+msgid "Start right"
+msgstr "向右出发"
+
+msgid "Starting: {}"
+msgstr "即将开始：{}"
+
+msgid "Steer Assist Unavailable Below {}"
+msgstr "低于 {} 时无转向辅助"
+
+msgid "Steer Left"
+msgstr "请向左转动方向盘"
+
+msgid "Steer Left to Start Lane Change Once Safe"
+msgstr "确认安全后向左轻转方向盘变道"
+
+msgid "Steer Right"
+msgstr "请向右转动方向盘"
+
+msgid "Steer Right to Start Lane Change Once Safe"
+msgstr "确认安全后向右轻转方向盘变道"
+
+msgid "Steer ratio mismatch"
+msgstr "转向比不匹配"
+
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "转向辅助暂时不可用"
+
+msgid "Steering Pressed"
+msgstr "驾驶员正在转动方向盘"
+
+msgid "Steering Temporarily Unavailable"
+msgstr "转向暂时不可用"
+
+msgid "Steering misalignment detected"
+msgstr "检测到转向偏差"
+
+msgid "Steering rack geometry may be off (Ratio: {})"
+msgstr "转向机构几何参数可能异常（转向比 {}）"
+
+msgid "Stock AEB: Risk of Collision"
+msgstr "原车自动紧急制动：有碰撞风险"
+
+msgid "Stock LKAS: Lane Departure Detected"
+msgstr "原车车道保持：检测到偏离车道"
+
+msgid "Straight"
+msgstr "直行"
+
+msgid "Sun"
+msgstr "周日"
+
+msgid "Switch to Traffic-Aware Cruise Control to engage"
+msgstr "请切换至主动巡航控制后启用"
+
+msgid "System Initializing"
+msgstr "系统正在初始化"
+
+msgid "System Lagging"
+msgstr "系统运行滞后"
+
+msgid "System Overheated"
+msgstr "系统过热"
+
+msgid "TAKE CONTROL"
+msgstr "请接管"
+
+msgid "Take Control"
+msgstr "请接管"
+
+msgid "Take control. Engagement is off until the car is parked"
+msgstr "请接管。停车前无法再次启用"
+
+msgid "Tesla Model Y bus 1 ultrasonic distances in cm and close obstacle alerts. Optional low-speed plan limits and corner steering bias. Check front order while parked before enabling steering."
+msgstr "读取特斯拉 Model Y 的 1 号总线超声波距离（厘米），提醒近处障碍物。可选低速规划限制和转角转向微调。启用转向前请停车核对前排探头顺序。"
+
+msgid "This alert will be cleared when new maps are downloaded."
+msgstr "下载新地图后，此提醒将自动清除。"
+
+msgid "Thu"
+msgstr "周四"
+
+msgid "Toggle stock LKAS on or off to engage"
+msgstr "请切换原车车道保持开关后启用"
+
+msgid "Too Distracted"
+msgstr "驾驶员持续分心"
+
+msgid "Touch Steering Wheel"
+msgstr "请手握方向盘"
+
+msgid "Touch Steering Wheel: No Face Detected"
+msgstr "未检测到人脸，请手握方向盘"
+
+msgid "Tue"
+msgstr "周二"
+
+msgid "Turn"
+msgstr "转向"
+
+msgid "Turn Exceeds Steering Limit"
+msgstr "弯道超出转向能力"
+
+msgid "Turn left"
+msgstr "左转"
+
+msgid "Turn right"
+msgstr "右转"
+
+msgid "Turn signal distance"
+msgstr "提前打灯距离"
+
+msgid "Turning Left"
+msgstr "正在左转"
+
+msgid "Turning Right"
+msgstr "正在右转"
+
+msgid "Turns on the car's own Traffic Light and Stop Sign Control (TLSSC) while sunnypilot is engaged and the car is at or below the speed you set: it re-sends the car's UI_autopilotControl (0x3FD mux 0) with bits 38/39 set. Works on its own, no other plugin needed. Needs the vehicle-bus harness. Unverified on this car."
+msgstr "sunnypilot 接管且车速不超过设定值时，开启原车交通信号灯和停车标志控制（TLSSC）。重发车辆的 UI_autopilotControl 报文（0x3FD，复用值 0），将第 38、39 位置 1。可独立使用，需要车辆总线线束。尚未在本车验证。"
+
+msgid "U turn left"
+msgstr "向左掉头"
+
+msgid "U turn right"
+msgstr "向右掉头"
+
+msgid "U-turn"
+msgstr "掉头"
+
+msgid "U-turn left"
+msgstr "向左掉头"
+
+msgid "U-turn right"
+msgstr "向右掉头"
+
+msgid "Ultrasonic Park & Low-Speed Assist"
+msgstr "超声波泊车与低速辅助"
+
+msgid "Unable to download updates\n%1"
+msgstr "无法下载更新。\n%1"
+
+msgid "Unknown Vehicle Variant"
+msgstr "未知车辆版本"
+
+msgid "Update available {}. Click to update. Read the release notes at blog.comma.ai."
+msgstr "有可用更新{}。点击更新。请前往 blog.comma.ai 查看更新说明。"
+
+msgid "Uploads ignored due to a potential detected safety policy violation. Contact comma.ai/support if you believe this was made in error."
+msgstr "检测到可能违反安全策略的行为，上传内容已被忽略。如有疑问，请联系 comma.ai/support。"
+
+msgid "Vehicle Sensors Calibrating"
+msgstr "车辆传感器正在校准"
+
+msgid "Vehicle Sensors Invalid"
+msgstr "车辆传感器数据无效"
+
+msgid "Vehicle Steering Time Limit"
+msgstr "车辆转向控制超时"
+
+msgid "WARNING: This branch is not tested"
+msgstr "警告：当前分支未经测试"
+
+msgid "Waiting for live phone navigation"
+msgstr "等待手机导航"
+
+msgid "Waiting: road not flat"
+msgstr "等待平坦路段"
+
+msgid "Waiting: road not straight"
+msgstr "等待直线路段"
+
+msgid "Wed"
+msgstr "周三"
+
+msgid "accelGap"
+msgstr "加速度差过大"
+
+msgid "acceleration"
+msgstr "加速度过大"
+
+msgid "ackMismatch"
+msgstr "确认不一致"
+
+msgid "api {}, host supports {}"
+msgstr "接口版本为 {}，宿主支持 {}"
+
+msgid "bad requires.{}: expected names"
+msgstr "依赖项 {} 无效，应为名称列表"
+
+msgid "bad requires: expected hooks/msg/host_api/rule_abi/native/plugins object"
+msgstr "依赖声明无效，请检查 hooks、msg、host_api、rule_abi、native 和 plugins"
+
+msgid "base and overlay merge directories are on different filesystems; not valid for overlay FS!"
+msgstr "基础目录和合并目录不在同一文件系统，无法使用叠加文件系统。"
+
+msgid "brake"
+msgstr "踩下刹车"
+
+msgid "brake step response: -1m/s^2 from 20mph"
+msgstr "制动阶跃响应：从 20 mph 施加 -1 m/s^2"
+
+msgid "brake step response: -3.5m/s^2 from 20mph"
+msgstr "制动阶跃响应：从 20 mph 施加 -3.5 m/s^2"
+
+msgid "built for {}, this device is {}"
+msgstr "适用平台为 {}，当前设备为 {}"
+
+msgid "bundled model"
+msgstr "内置模型"
+
+msgid "cabinCamera"
+msgstr "车内摄像头"
+
+msgid "cell2G"
+msgstr "2G 移动网络"
+
+msgid "cell3G"
+msgstr "3G 移动网络"
+
+msgid "cell4G"
+msgstr "4G 移动网络"
+
+msgid "cell5G"
+msgstr "5G 移动网络"
+
+msgid "clear"
+msgstr "清除"
+
+msgid "come to stop"
+msgstr "减速停车"
+
+msgid "command failed: {}"
+msgstr "命令执行失败：{}"
+
+msgid "couldn't get overlay lock; is another instance running?"
+msgstr "无法获取叠加文件系统锁，请检查是否已有更新程序在运行。"
+
+msgid "creep: alternate between +1m/s^2 and -1m/s^2"
+msgstr "蠕行：交替施加 +1 和 -1 m/s^2"
+
+msgid "cruiseInactive"
+msgstr "巡航未启用"
+
+msgid "favorites"
+msgstr "收藏"
+
+msgid "gas"
+msgstr "踩下油门"
+
+msgid "gas pressed         "
+msgstr "驾驶员已踩油门"
+
+msgid "gas step response: +1m/s^2 from 20mph"
+msgstr "加速阶跃响应：从 20 mph 施加 +1 m/s^2"
+
+msgid "gas step response: +2m/s^2 from 20mph"
+msgstr "加速阶跃响应：从 20 mph 施加 +2 m/s^2"
+
+msgid "id used by a built-in plugin"
+msgstr "标识符已被内置插件使用"
+
+msgid "inactive"
+msgstr "未启用"
+
+msgid "index: {}"
+msgstr "商店索引异常：{}"
+
+msgid "inputs"
+msgstr "输入异常"
+
+msgid "invalid store journal"
+msgstr "商店事务记录无效"
+
+msgid "jitter 20mph"
+msgstr "抖动测试 20 mph"
+
+msgid "jitter 30mph"
+msgstr "抖动测试 30 mph"
+
+msgid "lateral"
+msgstr "横向"
+
+msgid "leadTtc"
+msgstr "碰撞时间过短"
+
+msgid "local model not ready"
+msgstr "本地模型尚未就绪"
+
+msgid "locationd Permanent Error"
+msgstr "定位进程持续异常"
+
+msgid "locationd Temporary Error"
+msgstr "定位进程暂时异常"
+
+msgid "longitudinal"
+msgstr "纵向"
+
+msgid "m"
+msgstr "米"
+
+msgid "narrowRoadCamera"
+msgstr "前视窄角摄像头"
+
+msgid "no alerts"
+msgstr "暂无提醒"
+
+msgid "notCapable"
+msgstr "不支持接管"
+
+msgid "oemInactive"
+msgstr "原车未启用"
+
+msgid "oemStale"
+msgstr "原车数据过期"
+
+msgid "openpilot Canceled"
+msgstr "openpilot 已取消"
+
+msgid "openpilot will disengage"
+msgstr "openpilot 即将退出"
+
+msgid "ownerUnavailable"
+msgstr "控制权不可用"
+
+msgid "pair to connect\nto view"
+msgstr "请配对 comma connect\n以查看内容"
+
+msgid "paramsd Permanent Error"
+msgstr "车辆参数进程持续异常"
+
+msgid "paramsd Temporary Error"
+msgstr "车辆参数进程暂时异常"
+
+msgid "policyFault"
+msgstr "策略故障"
+
+msgid "power off"
+msgstr "关机"
+
+msgid "reboot"
+msgstr "重启"
+
+msgid "requires {}"
+msgstr "需要 {}"
+
+msgid "requires {}, host supports {}"
+msgstr "需要 {}，宿主支持 {}"
+
+msgid "reset"
+msgstr "重置"
+
+msgid "resuming..."
+msgstr "正在续传…"
+
+msgid "s"
+msgstr "秒"
+
+msgid "selected plugin loses an exclusive claim"
+msgstr "所选插件未获得独占权限"
+
+msgid "sha256 mismatch"
+msgstr "SHA256 校验失败"
+
+msgid "sine 0.5Hz 20mph"
+msgstr "正弦测试 0.5 Hz，20 mph"
+
+msgid "sine 0.5Hz 30mph"
+msgstr "正弦测试 0.5 Hz，30 mph"
+
+msgid "small model"
+msgstr "小模型"
+
+msgid "standstill"
+msgstr "车辆静止"
+
+msgid "start from stop"
+msgstr "从静止起步"
+
+msgid "status"
+msgstr "状态"
+
+msgid "steering pressed    "
+msgstr "驾驶员已转动方向盘"
+
+msgid "step left 20mph"
+msgstr "向左阶跃测试 20 mph"
+
+msgid "step left 30mph"
+msgstr "向左阶跃测试 30 mph"
+
+msgid "step right 20mph"
+msgstr "向右阶跃测试 20 mph"
+
+msgid "step right 30mph"
+msgstr "向右阶跃测试 30 mph"
+
+msgid "stockAeb"
+msgstr "原车紧急制动"
+
+msgid "sunnypilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield."
+msgstr "sunnypilot 检测到设备安装位置变化。请确保设备完全装入支架，且支架牢固固定在挡风玻璃上。"
+
+msgid "sunnypilot was unable to identify your car. Your car is either unsupported or its ECUs are not recognized. Please select your vehicle manually at https://www.sunnylink.ai/. Need help? Visit https://community.sunnypilot.ai/"
+msgstr "sunnypilot 无法识别车辆。可能暂不支持该车型或未识别其电子控制单元。请前往 https://www.sunnylink.ai/ 手动选择车型。如需帮助，请访问 https://community.sunnypilot.ai/"
+
+msgid "take control"
+msgstr "请接管"
+
+msgid "then {}"
+msgstr "然后{}"
+
+msgid "turn exceeds limit"
+msgstr "转弯超出限制"
+
+msgid "unavailable"
+msgstr "不可用"
+
+msgid "uninstall"
+msgstr "卸载"
+
+msgid "wideRoadCamera"
+msgstr "前视广角摄像头"
+
+msgid "xpilot Plugin Fault"
+msgstr "xpilot 插件故障"
+
+msgid "{weekday} {day} {month}"
+msgstr "{month}{day}日 {weekday}"
+
+msgid "{} (exit {})"
+msgstr "{}（第 {} 个出口）"
+
+msgid "{} days"
+msgstr "{} 天"
+
+msgid "{} km/h over the speed limit"
+msgstr "超速 {} km/h"
+
+msgid "{} min"
+msgstr "{} 分钟"
+
+msgid "{} min remaining"
+msgstr "剩余 {} 分钟"
+
+msgid "{} minutes Left"
+msgstr "还剩 {} 分钟"
+
+msgid "{}% frames dropped"
+msgstr "丢帧率 {}%"
+
+msgid "{}% full"
+msgstr "已占用 {}%"
+
+msgid "{}% used"
+msgstr "已使用 {}%"
+
+msgid "传感器上下翻转安装"
+msgstr "传感器上下翻转安装"
+
+msgid "使用校准后的车辆运动数据，每秒更新20次前方目标信息，并提供诊断。"
+msgstr "使用校准后的车辆运动数据，每秒更新20次前方目标信息，并提供诊断。"
+
+msgid "前向测距与目标检测（408）"
+msgstr "前向测距与目标检测（408）"
+
+msgid "前车轨迹横向辅助（实验性）"
+msgstr "前车轨迹横向辅助（实验性）"
+
+msgid "预测前车加减速，保留巡航、模型与急刹约束。可选前车轨迹横向辅助，默认关闭。"
+msgstr "预测前车加减速，保留巡航、模型与急刹约束。可选前车轨迹横向辅助，默认关闭。"
+
+msgid "预测跟车 · 1.0"
+msgstr "预测跟车 1.0"
+
+msgid "Tesla EAP Coexist"
+msgstr "EAP/泊车共存模式"
+
+msgid "Yielding to Tesla"
+msgstr "已让出控制权给原车"
+
+msgid "Disengage stock assist before re-engaging"
+msgstr "请先退出原车辅助驾驶，再重新接合"
